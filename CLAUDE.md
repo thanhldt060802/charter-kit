@@ -25,7 +25,9 @@ Bước 1, MVP (DESIGN mục 16). Viết theo thứ tự; chủ dự án duyệt
 - **Không tự thêm luật, tài liệu hay tính năng ngoài DESIGN.** Chỗ DESIGN mơ hồ hoặc cần đổi: gom thành câu hỏi cho chủ dự án. Khi được chốt thì sửa DESIGN (bảng đầu + dòng Lịch sử) trong cùng thay đổi, và cập nhật README nếu ảnh hưởng cách dùng.
 - **Tối thiểu (N8):** chỉ làm phần thật sự cần; thêm luật khi có bằng chứng thiếu.
 - **Không sửa repo của dự án nào** (ví dụ Plexo) từ phiên kit. Kit và dự án chỉ trao đổi qua góp ý (từ dự án sang kit) và tag version (từ kit về dự án).
-- **Nội dung kit trung lập:** không chứa tên tài khoản, email, đường dẫn máy hay thông tin riêng của dự án nào; ví dụ dùng `<org>`, `<user>`. Kit là repo public.
+- **Nội dung kit trung lập** (kit là repo public):
+  - `rules/`, `agents/`, `templates/`, `bin/`, `manifest.toml` (phần dự án dùng): không chứa tên dự án, tên tài khoản, email, đường dẫn máy; ví dụ dùng `<org>`, `<user>`.
+  - `DESIGN.md`, `CHANGELOG.md`, `backlog.md`: được nêu tên dự án thử nghiệm và dự án gửi góp ý, nhưng vẫn không chứa tài khoản, email, đường dẫn máy.
 - **Git:** hỏi chủ dự án trước **mọi** commit; chủ dự án tự push. Trailer commit theo cấu hình của agent.
 - **Báo cáo** cuối mỗi việc: đã làm gì, file nào, đã kiểm gì (link, mã luật, khớp DESIGN), còn câu hỏi gì.
 - Xưng "tôi" / "bạn" với chủ dự án.
