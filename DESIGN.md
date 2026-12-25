@@ -6,7 +6,7 @@
 | **Trạng thái** | Đã duyệt |
 | **Tạo** | 2026-12-25 · trao đổi thiết kế với chủ dự án |
 | **Duyệt** | 2026-12-25 · trao đổi thiết kế — duyệt thiết kế, chốt Q1–Q5 |
-| **Cập nhật** | 2026-12-25 · trao đổi thiết kế — Sửa câu chữ: mục 17 Q3 ghi đúng tên cũ `charter.config`; ví dụ `charter.toml` ở mục 12 dùng placeholder trung lập cho `central_script` |
+| **Cập nhật** | 2026-12-26 · trao đổi thiết kế — Chốt mã luật và mã tài liệu (Q6–Q9): mã mục `[XX-nx]` + bảng tiền tố (mục 8); 17 mã `doc:` chuẩn (ví dụ `charter.toml` mục 12); cách hiểu "chạm prod" (mục 6.7); luật viết tiếng Việt, `language` chỉ áp cho tài liệu dự án và commit; branch protection theo chế độ tài khoản (mục 10) |
 
 > Tài liệu này dùng luôn khuôn *tài liệu duyệt* mà kit định nghĩa (bảng đầu + Lịch sử ở cuối).
 
@@ -318,7 +318,7 @@ Một lần làm sót chưa phải bằng chứng luật mơ hồ (N8).
 | **Cuối phase** | Kiểm thử cuối còn lỗi | Mốc mới (mục 6.8), phase quay từ *Kiểm thử* về *Đang làm*; hoặc chuyển Backlog khi chủ dự án chấp thuận. DoD chưa đạt thì phase **không** được *Hoàn thành*; sau khi mốc mới đóng, chạy lại tầng 3 |
 | **Gộp merge** | Chủ dự án chưa muốn merge PR, muốn làm tiếp mốc sau | Theo mục 6.8: mốc giữ `Chờ PR`, mốc sau bắt đầu ngay (nhánh từ nền hoặc xếp chồng) |
 | **Quy trình** | Luật của kit làm vướng, mâu thuẫn, hoặc không có đường xử lý | Câu 9: xử lý cho dự án, gắn nhãn *Quy trình*; luật thiếu đường xử lý thì hỏi chủ dự án. Không sửa `.charter/` |
-| **An toàn** | Lộ secret, thao tác chạm prod | **Dừng mọi việc**, báo chủ dự án ngay |
+| **An toàn** | Lộ secret; thao tác trên prod ở ô *Cấm*, ở ô *Phải hỏi* mà chủ dự án chưa đồng ý, hoặc phát hiện đang chạm nhầm prod (ví dụ cấu hình trỏ sai) | **Dừng mọi việc**, báo chủ dự án ngay |
 | **Xung đột vai trò** | Hai vai trò cùng cần sửa một tài liệu | Chỉ chủ tài liệu sửa; các yêu cầu xếp hàng, làm lần lượt |
 
 ### 6.8. Mốc đã đóng và làm song song giữa các mốc
@@ -684,24 +684,26 @@ Tài liệu nào cũng sinh từ mẫu trong `templates/`, nhưng mức ràng bu
 
 ## 8. Rules
 
-Mỗi rule viết trung lập (không gắn agent nào), trỏ tới tài liệu bằng mã dạng `doc:<mã>` (ví dụ `doc:architecture`), mỗi mục có mã cố định `[XX-n]` để tài liệu dự án link được.
+Mỗi rule viết trung lập (không gắn agent nào), trỏ tới tài liệu bằng mã dạng `doc:<mã>` (ví dụ `doc:architecture`), mỗi ý có mã cố định `[XX-nx]` (tiền tố của file, số mục, chữ cái của ý; ví dụ `[WF-3c]`) để tài liệu dự án link được. Danh sách mã `doc:` chuẩn gồm 17 mã, liệt kê ở `00-index` và trong ví dụ `charter.toml` (mục 12).
+
+Luật viết bằng tiếng Việt. `language` trong `charter.toml` chỉ áp cho tài liệu dự án và commit.
 
 Agent **đọc thẳng rules từ `.charter/rules/`**, không chép hay biến đổi. Đường dẫn thật của từng mã tra ở bảng *Mã tài liệu* trong `AGENTS.md` (sinh từ `charter.toml`).
 
-| Rule | Nội dung chính | Tài liệu tham chiếu |
-|---|---|---|
-| `00-index` | Bản đồ: việc gì → rule / tài liệu nào; thứ tự đọc ở đầu phiên (index, ràng buộc *Hiệu lực*, phase đang chạy) | mọi mã |
-| `01-architecture` | Đọc kiến trúc trước khi sửa nhiều service; đổi kiến trúc phải qua checkpoint | `architecture` |
-| `02-repositories` | Repo code clone vào `src/`; làm việc từ gốc repo tài liệu; tạo repo mới (tài liệu repo, CI, convention); quy ước code | `repositories`, `charter.toml` |
-| `03-requirements-and-specs` | REQ, SPEC, prototype, contract, thuật ngữ; tách REQ thành SPEC; đối chiếu | `requirements`, `specs`, `prototypes`, `contracts`, `glossary` |
-| `04-environments` | Local / dev / prod; đổi cấu hình qua script trung tâm; nói rõ có cần thao tác server không | `development`, `deployment` |
-| `05-release` | Bộ phiên bản, thứ tự deploy, ghi chú phát hành | `release`, `releases` |
-| `06-operations` | Thao tác vận hành; ghi sự cố và cách xử lý | `operations` |
-| `07-workflow` | Các bước, cổng duyệt, ba tầng kiểm thử, trạng thái mốc; điều phối: nguyên tắc định tuyến, cây phân loại, danh mục tình huống; chủ sở hữu tài liệu; khi nào mở checkpoint, ghi quyết định | `phases`, `decisions`, `backlog` |
-| `08-access-and-safety` | Ma trận quyền; secret; hành động phải hỏi / cấm; xử lý khi gặp prod; `.charter/` và repo `charter-kit` cấm ghi | `access` |
-| `09-git-and-pr` | Nhánh theo mốc, commit, PR nhiều repo, không tự merge | `charter.toml` |
-| `10-documentation` | Hai loại tài liệu, bảng đầu, Lịch sử, sửa thân, không xóa, ghi vào đâu, đặt tên, mã định danh, khuôn cứng / khuôn mở | mọi tài liệu |
-| `11-reporting` | Báo cáo cuối mỗi việc: làm gì, kiểm gì, kết quả; dòng **Server** (có cần thao tác server không) | — |
+| Rule | Tiền tố | Nội dung chính | Tài liệu tham chiếu |
+|---|---|---|---|
+| `00-index` | `IX` | Bản đồ: việc gì → rule / tài liệu nào; thứ tự đọc ở đầu phiên (index, ràng buộc *Hiệu lực*, phase đang chạy) | mọi mã |
+| `01-architecture` | `AR` | Đọc kiến trúc trước khi sửa nhiều service; đổi kiến trúc phải qua checkpoint | `architecture` |
+| `02-repositories` | `RP` | Repo code clone vào `src/`; làm việc từ gốc repo tài liệu; tạo repo mới (tài liệu repo, CI, convention); quy ước code | `repositories`, `charter.toml` |
+| `03-requirements-and-specs` | `RS` | REQ, SPEC, prototype, contract, thuật ngữ; tách REQ thành SPEC; đối chiếu | `requirements`, `specs`, `prototypes`, `contracts`, `glossary` |
+| `04-environments` | `EN` | Local / dev / prod; đổi cấu hình qua script trung tâm; nói rõ có cần thao tác server không | `development`, `deployment` |
+| `05-release` | `RL` | Bộ phiên bản, thứ tự deploy, ghi chú phát hành | `release`, `releases` |
+| `06-operations` | `OP` | Thao tác vận hành; ghi sự cố và cách xử lý | `operations` |
+| `07-workflow` | `WF` | Các bước, cổng duyệt, ba tầng kiểm thử, trạng thái mốc; điều phối: nguyên tắc định tuyến, cây phân loại, danh mục tình huống; chủ sở hữu tài liệu; khi nào mở checkpoint, ghi quyết định | `phases`, `decisions`, `backlog` |
+| `08-access-and-safety` | `AS` | Ma trận quyền; secret; hành động phải hỏi / cấm; xử lý khi gặp prod; `.charter/` và repo `charter-kit` cấm ghi | `access` |
+| `09-git-and-pr` | `GP` | Nhánh theo mốc, commit, PR nhiều repo, không tự merge | `charter.toml` |
+| `10-documentation` | `DC` | Hai loại tài liệu, bảng đầu, Lịch sử, sửa thân, không xóa, ghi vào đâu, đặt tên, mã định danh, khuôn cứng / khuôn mở | mọi tài liệu |
+| `11-reporting` | `RT` | Báo cáo cuối mỗi việc: làm gì, kiểm gì, kết quả; dòng **Server** (có cần thao tác server không) | — |
 
 ## 9. Agents
 
@@ -735,7 +737,7 @@ Ghi theo đúng ma trận chủ sở hữu (mục 7.10). Mọi vai trò khi gặ
 | Deploy | — | Qua CI/CD (merge PR) | Phải hỏi |
 ```
 
-- GitHub: xem mục 10.1. Các nhánh chính bật **branch protection**: bắt buộc qua PR, cần chủ dự án approve.
+- GitHub: xem mục 10.1. Các nhánh chính bật **branch protection** theo chế độ tài khoản ở 10.1.
 - Hành động không có trong ma trận thì mặc định *phải hỏi*.
 - `.charter/` (và repo `charter-kit`) **cấm ghi** với mọi vai trò trong dự án. Được kiểm bằng `charter check` (`.charter/` phải sạch, khớp tag) và `reviewer`; về sau có thể thêm hook của agent để chặn ghi.
 
@@ -848,12 +850,20 @@ central_script = "scripts/<setup-script>.sh"
 [docs]
 requirements = "docs/requirements/"
 specs        = "docs/specs/"
+prototypes   = "docs/prototypes/"
 contracts    = "docs/contracts/"
 architecture = "docs/architecture.md"
+repositories = "docs/repositories/"
+development  = "docs/development.md"
+deployment   = "docs/deployment.md"
+release      = "docs/release.md"
+releases     = "docs/releases/"
 operations   = "docs/operations.md"
 glossary     = "docs/glossary.md"
-# …
 phases       = "task-phases/"
+backlog      = "task-phases/backlog.md"
+decisions    = "task-phases/decisions.md"
+tests        = "tests/"
 access       = "access.md"
 
 [[repos]]
@@ -928,7 +938,7 @@ checkout tag mới + charter sync ◄────────────
   (PR của dự án ⛔)
 ```
 
-- Mỗi góp ý trong `summary.md` ghi: loại, luật / mẫu liên quan (mã mục `[XX-n]`), bằng chứng (ISS, mốc), đề xuất sửa.
+- Mỗi góp ý trong `summary.md` ghi: loại, luật / mẫu liên quan (mã mục `[XX-nx]`), bằng chứng (ISS, mốc), đề xuất sửa.
 - Chủ dự án là người quyết định góp ý nào được xử lý. Agent của phiên kit chỉ soạn thay đổi, không tự phát hành.
 - Phiên kit **không** mở từ phiên dự án và không sửa tài liệu của dự án nào; phiên dự án **không** sửa kit. Hai bên chỉ trao đổi qua góp ý (chiều đi) và tag version (chiều về).
 
@@ -989,13 +999,17 @@ tools: Read, Edit, Write, Bash, Grep, Glob
 
 ## 17. Quyết định đã chốt (trước là câu hỏi mở)
 
-| # | Câu hỏi | Chốt (2026-12-25) |
+| # | Câu hỏi | Chốt |
 |---|---|---|
-| Q1 | Repo `charter-kit` public hay private? | **Public.** Dự án dùng kit có thể là repo public (như Plexo), người clone phải tải được submodule; kit không chứa gì bí mật |
-| Q2 | Ma trận quyền mặc định trong mẫu `access.md` | Bảng ví dụ ở mục 10 làm mặc định; hành động không có trong ma trận thì *phải hỏi*; mỗi dự án tự chỉnh `access.md` |
-| Q3 | Định dạng file cấu hình / manifest | **TOML**: file cấu hình dự án đặt tên **`charter.toml`** (thay cho `charter.config`), manifest của kit là `manifest.toml`; CLI đọc bằng `tomllib` (Python ≥ 3.11) |
-| Q4 | Bộ hồi quy đặt ở đâu? | Mặc định `tests/` ở repo tài liệu (kiểm thử xuyên service); dự án đổi được trong `charter.toml` |
-| Q5 | Nội dung chi tiết từng rule / agent | Viết trong bước MVP; chủ dự án duyệt theo nhóm: rules → agents → mẫu tài liệu |
+| Q1 | Repo `charter-kit` public hay private? | (2026-12-25) **Public.** Dự án dùng kit có thể là repo public (như Plexo), người clone phải tải được submodule; kit không chứa gì bí mật |
+| Q2 | Ma trận quyền mặc định trong mẫu `access.md` | (2026-12-25) Bảng ví dụ ở mục 10 làm mặc định; hành động không có trong ma trận thì *phải hỏi*; mỗi dự án tự chỉnh `access.md` |
+| Q3 | Định dạng file cấu hình / manifest | (2026-12-25) **TOML**: file cấu hình dự án đặt tên **`charter.toml`** (thay cho `charter.config`), manifest của kit là `manifest.toml`; CLI đọc bằng `tomllib` (Python ≥ 3.11) |
+| Q4 | Bộ hồi quy đặt ở đâu? | (2026-12-25) Mặc định `tests/` ở repo tài liệu (kiểm thử xuyên service); dự án đổi được trong `charter.toml` |
+| Q5 | Nội dung chi tiết từng rule / agent | (2026-12-25) Viết trong bước MVP; chủ dự án duyệt theo nhóm: rules → agents → mẫu tài liệu |
+| Q6 | Định dạng mã mục luật | (2026-12-26) `[XX-nx]`: tiền tố của file, số mục, chữ cái của ý. Tiền tố: `IX AR RP RS EN RL OP WF AS GP DC RT` (mục 8) |
+| Q7 | Danh sách mã `doc:` | (2026-12-26) 17 mã ở `00-index` là danh sách chuẩn; ví dụ `charter.toml` mục 12 ghi đủ |
+| Q8 | "Chạm prod" phải dừng khi nào? | (2026-12-26) Khi thao tác trên prod ở ô *Cấm*, ở ô *Phải hỏi* mà chủ dự án chưa đồng ý, hoặc phát hiện đang chạm nhầm prod (mục 6.7) |
+| Q9 | Ngôn ngữ của luật | (2026-12-26) Luật viết tiếng Việt; `language` chỉ áp cho tài liệu dự án và commit |
 
 ## Lịch sử
 
@@ -1014,3 +1028,4 @@ tools: Read, Edit, Write, Bash, Grep, Glob
 | 2026-12-25 | trao đổi thiết kế | Sửa mục 10.1 sau khi thử thực tế: đăng nhập `gh` kèm `--insecure-storage` vì keyring dùng chung làm các `GH_CONFIG_DIR` đè token nhau; không đặt `GH_TOKEN` chung trong shell; kiểm tra định danh bằng `gh api user --jq .login` so với tên khai báo | |
 | 2026-12-25 | trao đổi thiết kế | Chốt Q1–Q5 (kit public; ma trận quyền mặc định; TOML, đổi tên `charter.config` → `charter.toml`; bộ hồi quy ở `tests/`; rules / agents viết và duyệt theo nhóm ở MVP); thêm `README.md` | 2026-12-25 |
 | 2026-12-25 | trao đổi thiết kế | Sửa câu chữ: mục 17 Q3 ghi đúng tên cũ `charter.config`; ví dụ `charter.toml` ở mục 12 dùng placeholder trung lập cho `central_script` | 2026-12-25 |
+| 2026-12-26 | trao đổi thiết kế | Chốt mã luật và mã tài liệu (Q6–Q9): mã mục `[XX-nx]` + bảng tiền tố (mục 8); 17 mã `doc:` chuẩn (ví dụ `charter.toml` mục 12); cách hiểu "chạm prod" (mục 6.7); luật viết tiếng Việt, `language` chỉ áp cho tài liệu dự án và commit; branch protection theo chế độ tài khoản (mục 10) | 2026-12-26 |
