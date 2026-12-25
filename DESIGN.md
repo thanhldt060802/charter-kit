@@ -6,7 +6,7 @@
 | **Trạng thái** | Đã duyệt |
 | **Tạo** | 2026-12-25 · trao đổi thiết kế với chủ dự án |
 | **Duyệt** | 2026-12-25 · trao đổi thiết kế — duyệt thiết kế, chốt Q1–Q5 |
-| **Cập nhật** | 2026-12-25 · trao đổi thiết kế — Chốt Q1–Q5 (kit public; ma trận quyền mặc định; TOML, đổi tên `charter.config` → `charter.toml`; bộ hồi quy ở `tests/`; rules / agents viết và duyệt theo nhóm ở MVP); thêm `README.md` |
+| **Cập nhật** | 2026-12-25 · trao đổi thiết kế — Sửa câu chữ: mục 17 Q3 ghi đúng tên cũ `charter.config`; ví dụ `charter.toml` ở mục 12 dùng placeholder trung lập cho `central_script` |
 
 > Tài liệu này dùng luôn khuôn *tài liệu duyệt* mà kit định nghĩa (bảng đầu + Lịch sử ở cuối).
 
@@ -843,7 +843,7 @@ Viết bằng bash + Python 3 thư viện chuẩn, không cần cài thêm. Ch�
 ```toml
 kit_version = "1.0.0"
 language = "vi"
-central_script = "scripts/setup-stack.sh"
+central_script = "scripts/<setup-script>.sh"
 
 [docs]
 requirements = "docs/requirements/"
@@ -993,7 +993,7 @@ tools: Read, Edit, Write, Bash, Grep, Glob
 |---|---|---|
 | Q1 | Repo `charter-kit` public hay private? | **Public.** Dự án dùng kit có thể là repo public (như Plexo), người clone phải tải được submodule; kit không chứa gì bí mật |
 | Q2 | Ma trận quyền mặc định trong mẫu `access.md` | Bảng ví dụ ở mục 10 làm mặc định; hành động không có trong ma trận thì *phải hỏi*; mỗi dự án tự chỉnh `access.md` |
-| Q3 | Định dạng file cấu hình / manifest | **TOML**: file cấu hình dự án đặt tên **`charter.toml`** (thay cho `charter.toml`), manifest của kit là `manifest.toml`; CLI đọc bằng `tomllib` (Python ≥ 3.11) |
+| Q3 | Định dạng file cấu hình / manifest | **TOML**: file cấu hình dự án đặt tên **`charter.toml`** (thay cho `charter.config`), manifest của kit là `manifest.toml`; CLI đọc bằng `tomllib` (Python ≥ 3.11) |
 | Q4 | Bộ hồi quy đặt ở đâu? | Mặc định `tests/` ở repo tài liệu (kiểm thử xuyên service); dự án đổi được trong `charter.toml` |
 | Q5 | Nội dung chi tiết từng rule / agent | Viết trong bước MVP; chủ dự án duyệt theo nhóm: rules → agents → mẫu tài liệu |
 
@@ -1013,3 +1013,4 @@ tools: Read, Edit, Write, Bash, Grep, Glob
 | 2026-12-25 | trao đổi thiết kế | Viết lại mục 10.1: hai chế độ `personal` / `charter` khai báo trong `charter.toml`; chế độ charter dùng remote riêng `charter-origin` + host alias SSH thay cho `GIT_SSH_COMMAND`; bảng thiết lập, cách làm việc của chủ dự án và agent, kiểm tra định danh | |
 | 2026-12-25 | trao đổi thiết kế | Sửa mục 10.1 sau khi thử thực tế: đăng nhập `gh` kèm `--insecure-storage` vì keyring dùng chung làm các `GH_CONFIG_DIR` đè token nhau; không đặt `GH_TOKEN` chung trong shell; kiểm tra định danh bằng `gh api user --jq .login` so với tên khai báo | |
 | 2026-12-25 | trao đổi thiết kế | Chốt Q1–Q5 (kit public; ma trận quyền mặc định; TOML, đổi tên `charter.config` → `charter.toml`; bộ hồi quy ở `tests/`; rules / agents viết và duyệt theo nhóm ở MVP); thêm `README.md` | 2026-12-25 |
+| 2026-12-25 | trao đổi thiết kế | Sửa câu chữ: mục 17 Q3 ghi đúng tên cũ `charter.config`; ví dụ `charter.toml` ở mục 12 dùng placeholder trung lập cho `central_script` | 2026-12-25 |
