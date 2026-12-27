@@ -180,6 +180,7 @@ Việc của từng vai trò: `.charter/agents/<vai-trò>.md`. Cấu trúc từn
   | `test.md` (trừ mục *Vấn đề*), `doc:tests`, *Kiểm trên dev* trong file mốc | `tester` |
   | Mục *Vấn đề* trong file mốc và trong `test.md` | `orchestrator` |
   | `doc:decisions` | Chỉ ghi thêm: vai trò làm chủ tài liệu nguồn ghi dòng của quyết định đó; không sửa dòng của vai trò khác |
+  | Đường dẫn ngoài tài liệu trong repo tài liệu | Vai trò dự án khai báo trong `[owners]` của `charter.toml` |
   | `doc:access`, `access.local.md`, `charter.toml` | Chủ dự án; agent chỉ đề xuất |
   | `AGENTS.md`, file mỏng của agent, mục lục `README.md`, `charter.lock` | CLI `charter`; không ai sửa tay |
 

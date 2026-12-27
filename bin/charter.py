@@ -7,6 +7,7 @@ import shutil
 import sys
 import tomllib
 from pathlib import Path
+from urllib.parse import unquote
 
 KIT = Path(__file__).resolve().parent.parent
 ROOT = Path.cwd()
@@ -230,6 +231,8 @@ def cmd_init(args):
     else:
         ask_config()
     config = load_config()
+    check_owners_config(config, fail_now=True)
+    guard_indexes(config)
     docs = config.get("docs", {})
 
     say("Khung tài liệu bắt buộc (chỉ tạo phần còn thiếu):")
@@ -532,8 +535,24 @@ def build_index(config):
     return [index_requirements(config, specs), index_specs(config, specs), index_phases(config)]
 
 
+def handwritten_indexes(config):
+    """README có sẵn trong thư mục được đánh mục lục mà không phải file kit sinh."""
+    mark = "<!-- Sinh bởi charter-kit"
+    return [path for path, _ in build_index(config)
+            if path.exists() and not path.read_text(encoding="utf-8").startswith(mark)]
+
+
+def guard_indexes(config):
+    found = handwritten_indexes(config)
+    if found:
+        names = ", ".join(str(p.relative_to(ROOT)) for p in found)
+        fail(f"{names}: README viết tay, không phải mục lục do kit sinh. "
+             "Chuyển nội dung sang tài liệu khác (hoặc xóa file) rồi chạy lại; kit không ghi đè [DC-11b]")
+
+
 def cmd_index(args):
     config = load_config()
+    guard_indexes(config)
     for path, text in build_index(config):
         path.parent.mkdir(parents=True, exist_ok=True)
         if not path.exists() or path.read_text(encoding="utf-8") != text:
@@ -566,7 +585,8 @@ def tracked_files():
     code, out = git("ls-files", "-co", "--exclude-standard")
     if code != 0:
         return []
-    return [f for f in out.splitlines() if not f.startswith((".charter/", "src/"))]
+    return [f for f in out.splitlines()
+            if not f.startswith((".charter/", "src/")) and (ROOT / f).exists()]
 
 
 def template_for(config, rel):
@@ -606,7 +626,31 @@ def is_subsequence(items, reference):
     return all(any(x == r for r in it) for x in items)
 
 
+def table_headers(path):
+    """Hàng tiêu đề của mọi bảng trong file (hàng ngay trên dòng phân cách)."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    return [cells(lines[i]) for i in range(len(lines) - 1)
+            if ROW.match(lines[i]) and ROW.match(lines[i + 1])
+            and all(re.fullmatch(r":?-+:?", c) for c in cells(lines[i + 1]))
+            and not (i > 0 and ROW.match(lines[i - 1]))]
+
+
+def check_glossary(rel, template, errors):
+    """Ba cột đầu cố định, sau đó được thêm cột; được chia mục ## theo nhóm (Q18)."""
+    first = table_headers(KIT / "templates" / template)[0]
+    tables = table_headers(ROOT / rel)
+    if not tables:
+        errors.append(f"{rel}: chưa có bảng thuật ngữ ({' | '.join(first)}) [DC-9a]")
+    for cols in tables:
+        if cols[:len(first)] != first:
+            errors.append(f"{rel}: mỗi bảng thuật ngữ phải bắt đầu bằng các cột {' | '.join(first)}, đúng thứ tự [DC-9a]")
+            break
+    return read_md(ROOT / rel)
+
+
 def check_structure(rel, template, errors):
+    if template == MANIFEST["docs"]["glossary"]["template"]:
+        return check_glossary(rel, template, errors)
     doc = read_md(ROOT / rel)
     tpl = read_md(KIT / "templates" / template)
     if list(doc["header"]) != list(tpl["header"]):
@@ -639,11 +683,55 @@ def check_history(rel, doc, errors):
         errors.append(f"{rel}: dòng Cập nhật phải ghi giống dòng cuối Lịch sử: `{expected}` [DC-4b]")
 
 
+def project_owners(config):
+    """[owners] trong charter.toml: đường dẫn ngoài tài liệu, cộng thêm vào [owners] của manifest."""
+    return config.get("owners", {})
+
+
+def owners_problems(config):
+    problems = []
+    docs = config.get("docs", {})
+    access = docs.get("access", MANIFEST["docs"]["access"]["default"])
+    access_local = str(Path(access).with_name(Path(access).stem + ".local.md"))
+    for role, paths in project_owners(config).items():
+        if role not in MANIFEST["owners"]:
+            problems.append(f"[owners] trong charter.toml: vai trò `{role}` không có")
+            continue
+        if not isinstance(paths, list) or not all(isinstance(p, str) and p for p in paths):
+            problems.append(f"[owners] trong charter.toml: `{role}` phải là danh sách đường dẫn")
+            continue
+        for p in paths:
+            clean = p[2:] if p.startswith("./") else p
+            if clean.startswith("/") or ".." in Path(clean).parts:
+                problems.append(f"[owners] trong charter.toml: `{p}` phải là đường dẫn tương đối trong repo tài liệu")
+            elif clean.startswith(".charter") or clean in ("charter.toml", access, access_local):
+                problems.append(f"[owners] trong charter.toml: `{role}` không được khai báo `{p}` (.charter/, charter.toml, doc:access)")
+            else:
+                for code in MANIFEST["docs"]:
+                    d = docs.get(code, MANIFEST["docs"][code]["default"])
+                    if clean == d or (d.endswith("/") and clean.startswith(d)) or (clean.endswith("/") and d.startswith(clean)):
+                        problems.append(f"[owners] trong charter.toml: `{p}` chồng lên doc:{code} (`{d}`); [owners] chỉ cho đường dẫn ngoài tài liệu")
+                        break
+    return problems
+
+
+def check_owners_config(config, fail_now=False):
+    problems = owners_problems(config)
+    if problems and fail_now:
+        fail("; ".join(problems))
+    return problems
+
+
 def owned(rel, role, config):
     d = {c: config.get("docs", {}).get(c, MANIFEST["docs"][c]["default"]) for c in MANIFEST["docs"]}
     import fnmatch
     if Path(rel).name == "README.md" and any(rel == d[c] + "README.md" for c in ("requirements", "specs", "phases")):
         return True
+    if not owners_problems(config):
+        for p in project_owners(config).get(role, []):
+            p = p[2:] if p.startswith("./") else p
+            if rel == p or (p.endswith("/") and rel.startswith(p)):
+                return True
     for item in MANIFEST["owners"].get(role, []):
         code, _, pattern = item.partition(":")
         base = d[code]
@@ -707,6 +795,8 @@ def cmd_check(args):
         if not rp.exists():
             errors.append(f"thiếu {rp.relative_to(ROOT)} cho repo {repo['name']} [RP-2a]")
 
+    errors += check_owners_config(config)
+
     files = tracked_files()
     known = {c for v in MANIFEST["rules"].values() for c in v["codes"]}
     aliases = MANIFEST.get("aliases", {})
@@ -722,7 +812,7 @@ def cmd_check(args):
         for target in re.findall(r"\]\(([^)\s]+)\)", re.sub(r"`[^`]*`", "", text)):
             if re.match(r"[a-z]+:", target) or target.startswith("#"):
                 continue
-            if not (ROOT / rel).parent.joinpath(target.split("#")[0]).exists():
+            if not (ROOT / rel).parent.joinpath(unquote(target.split("#")[0])).exists():
                 errors.append(f"{rel}: link hỏng `{target}`")
         # mã cũ còn sót
         for c in set(re.findall(r"\[([A-Z]{2}-\d+[a-z])\]", text)):
@@ -762,7 +852,12 @@ def cmd_check(args):
             errors.append(f"{rel} bị sửa tay (hash lệch charter.lock) [DC-11a]")
 
     # mục lục đã cập nhật
+    handwritten = handwritten_indexes(config)
+    for path in handwritten:
+        errors.append(f"{path.relative_to(ROOT)}: README viết tay ở chỗ mục lục sinh; chuyển nội dung đi rồi chạy `charter index` [DC-11b]")
     for path, text in build_index(config):
+        if path in handwritten:
+            continue
         if not path.exists() or path.read_text(encoding="utf-8") != text:
             errors.append(f"mục lục {path.relative_to(ROOT)} chưa cập nhật: chạy `charter index` [DC-11b]")
 

@@ -1,6 +1,6 @@
 # Manifest của charter-kit: mã tài liệu, mã mục rule, bí danh, deprecated của version này (DESIGN mục 4, 13.1).
 
-version = "0.1.1"
+version = "0.1.2"
 
 # Mã tài liệu chuẩn [IX-2a]. default: đường dẫn mặc định cho charter.toml; required: init tạo khi còn thiếu;
 # shape: cứng / mở (khuôn, DESIGN 7.11) hoặc thư mục; template: mẫu trong templates/.

@@ -33,7 +33,7 @@ Tài liệu: `charter.toml` (nhánh nền từng repo, `[agent]`).
 ## GP-4. Commit
 
 - **[GP-4a]** Thông điệp có mã và vai trò: `PH-<NN>/M<k> [<vai-trò>]: …` (mốc), các dạng khác theo [GP-1b]; viết theo ngôn ngữ dự án (`language` trong `charter.toml`); trailer theo cấu hình của agent.
-- **[GP-4b]** Mỗi commit chỉ đổi file thuộc quyền của vai trò ghi trong commit [WF-10a]; `charter check` đối chiếu.
+- **[GP-4b]** Mỗi commit chỉ đổi file thuộc quyền của vai trò ghi trong commit [WF-10a], kể cả đường dẫn dự án khai báo thêm trong `[owners]` của `charter.toml`; `charter check` đối chiếu.
 - **[GP-4c]** Ai commit:
   - vai trò có công cụ `shell` tự commit phần của mình: `implementer` (repo code, và phần của mình trong repo tài liệu trên nhánh của mốc), `reviewer` và `tester` (phần của mình trong repo tài liệu);
   - `orchestrator` commit hộ `spec-writer` và `planner` (hai vai trò không có `shell`) ở repo tài liệu, mỗi commit ghi đúng tag vai trò; cộng phần của chính nó.

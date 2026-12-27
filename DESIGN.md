@@ -6,7 +6,7 @@
 | **Trạng thái** | Đã duyệt |
 | **Tạo** | 2026-12-25 · trao đổi thiết kế với chủ dự án |
 | **Duyệt** | 2026-12-25 · trao đổi thiết kế — duyệt thiết kế, chốt Q1–Q5 |
-| **Cập nhật** | 2026-12-27 · trao đổi thiết kế — Chốt vị trí mẫu (Q16): cây `templates/` phản chiếu cây repo tài liệu của dự án; chuyển mẫu REQ, SPEC, `access*.md`, mẫu theo phase; v0.1.1 (mục 4) |
+| **Cập nhật** | 2026-12-28 · trao đổi thiết kế — Chốt `[owners]` của dự án trong `charter.toml` (Q17) và cột / mục của `glossary.md` (Q18); sửa lỗi link mã hóa URL, ghi đè README viết tay, `check` dừng khi file đã track bị xóa; `[owners]` không chồng lên `doc:`; v0.1.2 (mục 7.10, 7.11, 12) |
 
 > Tài liệu này dùng luôn khuôn *tài liệu duyệt* mà kit định nghĩa (bảng đầu + Lịch sử ở cuối).
 
@@ -669,6 +669,9 @@ Mỗi tài liệu (hoặc mục trong tài liệu nhật ký) có **đúng một
 | `decisions.md` | Chỉ ghi thêm: vai trò làm chủ tài liệu nguồn ghi dòng của quyết định đó; không sửa dòng của vai trò khác |
 | `access.md`, `access.local.md`, `charter.toml` | **Chủ dự án**; agent chỉ đề xuất |
 | `AGENTS.md`, file mỏng của agent, mục lục `README.md`, `charter.lock` | **CLI `charter`**; không ai sửa tay |
+| Đường dẫn ngoài tài liệu trong repo tài liệu (ví dụ `infrastructure/`, `scripts/`) | Dự án tự khai báo trong `[owners]` của `charter.toml` (Q17); kit không đưa vào khuôn vì không dự án nào cũng có |
+
+- **`[owners]` của dự án:** bảng vai trò → danh sách đường dẫn (thư mục kết thúc bằng `/`, hoặc file), **cộng thêm** vào `[owners]` của manifest, không thay thế. `charter check` dùng phần gộp khi đối chiếu commit. Không được khai báo `.charter/`, `charter.toml`, `doc:access`, và không được chồng lên bất kỳ `doc:` nào theo đường dẫn cấu hình (khai báo nằm trong một doc, hoặc chứa một doc, ví dụ `docs/`).
 
 - **Không phải chủ mà thấy cần sửa:** không sửa trực tiếp. Ghi đề xuất vào chỗ của mình (*Vướng mắc*, *Kết quả review*, *Kiểm trên dev*, *Lỗi phát hiện*) → `orchestrator` chuyển cho chủ. Ví dụ `tester` phát hiện việc ngoài phạm vi thì không tự thêm vào Backlog; `planner` ghi.
 - **Kiểm soát:**
@@ -682,7 +685,7 @@ Tài liệu nào cũng sinh từ mẫu trong `templates/`, nhưng mức ràng bu
 
 | Mức | Tài liệu | Quy định |
 |---|---|---|
-| **Khuôn cứng**: giống nhau ở mọi dự án | REQ, SPEC, phase, file mốc, checkpoint, `test.md`, `summary.md`, ghi chú phát hành, `contracts/<service>.md`, `contracts/errors.md`, `repositories/<repo>.md`, `decisions.md`, `backlog.md`, `glossary.md`, `access.md` | Giữ đúng bảng đầu, tên và thứ tự các mục của mẫu. Mục không phát sinh thì bỏ trống / không ghi, không thêm mục tự đặt ở cấp chính. `charter check` kiểm cấu trúc |
+| **Khuôn cứng**: giống nhau ở mọi dự án | REQ, SPEC, phase, file mốc, checkpoint, `test.md`, `summary.md`, ghi chú phát hành, `contracts/<service>.md`, `contracts/errors.md`, `repositories/<repo>.md`, `decisions.md`, `backlog.md`, `glossary.md`, `access.md` | Giữ đúng bảng đầu, tên và thứ tự các mục của mẫu. Mục không phát sinh thì bỏ trống / không ghi, không thêm mục tự đặt ở cấp chính. `charter check` kiểm cấu trúc. Riêng `glossary.md` (Q18): mỗi bảng bắt đầu bằng ba cột `Tiếng Việt \| English \| Mã` đúng thứ tự, sau đó dự án được thêm cột (ví dụ Ghi chú, Spec); được chia mục `##` theo nhóm thuật ngữ |
 | **Khuôn mở**: tùy công nghệ, hạ tầng của dự án | `architecture.md`, `development.md`, `deployment.md`, `release.md`, `operations.md` | Tên mục, thứ tự, cách trình bày do dự án tự quyết theo công nghệ (ví dụ dự án dùng Cloudflare Tunnel có mục dựng tunnel; dự án dùng Kubernetes có mục cluster, Helm…). Chỉ bắt buộc phủ **nội dung tối thiểu** bên dưới |
 
 **Nội dung tối thiểu của tài liệu khuôn mở**
@@ -877,8 +880,8 @@ Viết bằng bash + Python 3 thư viện chuẩn, không cần cài thêm. Ch�
 | `init` | Hỏi vài câu (tên dự án, ngôn ngữ, repo code, script trung tâm; môi trường nằm ở ma trận `access.md`, dự án tự sửa) → tạo `charter.toml` + **khung tài liệu bắt buộc còn thiếu** (tài liệu sống, `repositories/<repo>.md` cho từng repo khai báo, `backlog.md`, `decisions.md`, `access*.md`, thư mục `requirements/`, `specs/`, `contracts/`, thư mục còn rỗng có `.gitkeep`; `contracts/<service>.md`, `errors.md` do `implementer` tạo khi có contract / mã lỗi đầu tiên), thêm `src/` và `*.local.md` vào `.gitignore`; sinh `AGENTS.md`; cuối cùng chạy `index` để có mục lục. Không ghi đè tài liệu đã có; `AGENTS.md` là file sinh nên chạy lại `init` thì sinh lại. Tài liệu **theo việc** (REQ, SPEC, phase, file mốc, test, summary) và **tùy chọn** (prototype, checkpoint, `releases/`, `tests/`) do vai trò chủ tạo từ mẫu khi bước đó xảy ra |
 | `agent <claude\|gemini>` | Bật một agent: sinh file mỏng theo adapter (file điểm vào nạp `AGENTS.md`, khai báo sub-agent, settings); thêm file local của adapter vào `.gitignore` (Claude: `.claude/settings.local.json`); ghi `charter.lock`. Chạy cho nhiều agent trong cùng dự án được. Agent đọc thẳng `AGENTS.md` (Codex…) không cần lệnh này |
 | `sync` | Dùng sau khi nâng version kit (mục 13.1) |
-| `check` | Kiểm tra: `.charter/` sạch và khớp tag; đủ tài liệu bắt buộc; tài liệu khuôn cứng đúng cấu trúc (bảng đầu, các mục bắt buộc); tài liệu khuôn mở chỉ kiểm có mặt; Cập nhật khớp dòng cuối Lịch sử; link không hỏng; mã cũ còn sót; secret; gitignore; mục lục đã cập nhật; commit có vai trò và chỉ đổi file thuộc quyền vai trò đó (bảng `[owners]` trong manifest). Commit không có vai trò chỉ cảnh báo (chế độ personal không phân biệt được commit của agent và chủ dự án); commit có vai trò mà đổi file ngoài quyền là lỗi. Ngoại lệ quyền: mục lục do `index` sinh thì vai trò nào commit cũng được; `decisions.md` mọi vai trò ghi thêm; file mốc nhiều vai trò cùng ghi, phần chia theo mục do `reviewer` kiểm. Phạm vi mặc định: commit chưa push, hoặc `--since <ref>` |
-| `index` | Đọc bảng đầu tài liệu duyệt → sinh mục lục `docs/requirements/README.md` (kèm phase suy ra từ REQ → SPEC → phase), `docs/specs/README.md`, `task-phases/README.md` (phase, trạng thái từng mốc từ file mốc, vấn đề ISS chưa đóng, ràng buộc *Hiệu lực* trong decisions; **góp ý cho quy trình** gom từ mọi `summary.md` + ISS nhãn *Quy trình* chưa tổng hợp) |
+| `check` | Kiểm tra: `.charter/` sạch và khớp tag; đủ tài liệu bắt buộc; tài liệu khuôn cứng đúng cấu trúc (bảng đầu, các mục bắt buộc); tài liệu khuôn mở chỉ kiểm có mặt; Cập nhật khớp dòng cuối Lịch sử; link không hỏng; mã cũ còn sót; secret; gitignore; mục lục đã cập nhật; commit có vai trò và chỉ đổi file thuộc quyền vai trò đó (bảng `[owners]` trong manifest, cộng `[owners]` trong `charter.toml`). Commit không có vai trò chỉ cảnh báo (chế độ personal không phân biệt được commit của agent và chủ dự án); commit có vai trò mà đổi file ngoài quyền là lỗi. Ngoại lệ quyền: mục lục do `index` sinh thì vai trò nào commit cũng được; `decisions.md` mọi vai trò ghi thêm; file mốc nhiều vai trò cùng ghi, phần chia theo mục do `reviewer` kiểm. Phạm vi mặc định: commit chưa push, hoặc `--since <ref>`. Link mã hóa URL (`%20`…) được giải mã trước khi kiểm |
+| `index` | Đọc bảng đầu tài liệu duyệt → sinh mục lục `docs/requirements/README.md` (kèm phase suy ra từ REQ → SPEC → phase), `docs/specs/README.md`, `task-phases/README.md` (phase, trạng thái từng mốc từ file mốc, vấn đề ISS chưa đóng, ràng buộc *Hiệu lực* trong decisions; **góp ý cho quy trình** gom từ mọi `summary.md` + ISS nhãn *Quy trình* chưa tổng hợp). `README.md` có sẵn ở chỗ mục lục mà không phải file kit sinh thì `index` / `init` không ghi đè: dừng và báo chủ dự án chuyển nội dung đi; `check` báo lỗi |
 
 **`charter.toml`** (ví dụ):
 
@@ -910,6 +913,9 @@ backlog      = "task-phases/backlog.md"
 decisions    = "task-phases/decisions.md"
 tests        = "tests/"
 access       = "access.md"
+
+[owners]                    # tùy chọn: đường dẫn ngoài tài liệu, cộng thêm vào [owners] của manifest (mục 7.10)
+implementer = ["infrastructure/", "scripts/"]
 
 [[repos]]
 name = "caro-game-service"
@@ -1064,6 +1070,8 @@ tools: Read, Grep, Glob, Edit, Write, Bash
 | Q14 | Chi tiết `charter init` / `charter agent` | (2026-12-27) Phiên thiết kế trả lời, chủ dự án duyệt lúc commit: thêm khóa `project` và khối `[agent]` mặc định `personal` / `origin` vào `charter.toml` (init không hỏi chế độ); init bỏ câu hỏi môi trường (ở ma trận `access.md`); thư mục bắt buộc còn rỗng có `.gitkeep`; `bin/charter.py` cạnh `bin/charter` (mục 4); file local của adapter (`gitignore = true`, ví dụ `.claude/settings.local.json`) chỉ cập nhật khóa `env`, giữ khóa khác, không ghi vào `charter.lock` (mục 14.1); quyền chung cho cả dự án ngoài phần kit sinh để backlog kit |
 | Q15 | Chi tiết `charter check` / `charter index` | (2026-12-27) Phiên thiết kế trả lời, chủ dự án duyệt lúc commit: commit không có `[<vai-trò>]:` chỉ cảnh báo, commit có vai trò thì kiểm quyền đầy đủ; phạm vi mặc định là commit chưa push hoặc `--since <ref>`; bảng `[owners]` trong manifest với 3 ngoại lệ (mục lục, `decisions.md`, file mốc) (mục 12); 6 mẫu secret, không đoán theo từ khóa; ISS *Quy trình* chưa tổng hợp = cột Phân loại có "Quy trình" và phase chưa có `summary.md`; mã `[XX-nx]` không có trong manifest là lỗi, có bí danh thì gợi ý mã mới; cột các bảng mục lục do CLI đặt; `.gitignore` của kit (mục 4) |
 | Q16 | Vị trí file trong `templates/` | (2026-12-27) Chủ dự án duyệt: cây `templates/` phản chiếu đúng cây repo tài liệu của dự án (mục 5): tài liệu đứng một mình ở thư mục cha, loại có nhiều file trong một thư mục thì mẫu nằm trong thư mục tương ứng. Chuyển `docs/requirement.md` → `docs/requirements/`, `docs/spec.md` → `docs/specs/`, `access/access*.md` → gốc `templates/`, mẫu phase / file mốc / checkpoint / test / summary → `task-phases/phase/`; giữ tên thư mục `releases/` (khớp `doc:releases`, không trùng `release.md`). Phát hành v0.1.1 (mục 4) |
+| Q17 | Đường dẫn ngoài tài liệu cho vai trò | (2026-12-28) Chủ dự án chốt: kit không đưa `infrastructure/`, `scripts/`, `service/`, `ui/`… vào khuôn. Dự án tự khai báo trong `[owners]` của `charter.toml` (vai trò → danh sách đường dẫn), cộng thêm vào `[owners]` của manifest, không thay thế; `charter check` dùng phần gộp khi đối chiếu commit [GP-4b]. Không được khai báo `.charter/`, `charter.toml`, `doc:access`, đường dẫn tuyệt đối hay có `..` (mục 7.10). Phiên thiết kế trả lời, chủ dự án duyệt lúc commit: cũng không được chồng lên bất kỳ `doc:` nào theo cả hai chiều (nằm trong một doc như `docs/specs/`, hoặc chứa một doc như `docs/`, `task-phases/`) |
+| Q18 | Cột và mục của `glossary.md` | (2026-12-28) Chủ dự án chốt: ba cột đầu bắt buộc, đúng thứ tự `Tiếng Việt \| English \| Mã`; sau đó dự án được thêm cột (ví dụ Ghi chú, Spec). Được chia mục `##` theo nhóm thuật ngữ; mỗi bảng trong mục theo cùng luật cột (mục 7.11) |
 
 ## Lịch sử
 
@@ -1090,3 +1098,4 @@ tools: Read, Grep, Glob, Edit, Write, Bash
 | 2026-12-27 | trao đổi thiết kế | Chốt chi tiết `init` / `agent` (Q14): `project` và `[agent]` mặc định trong `charter.toml`; `init` không hỏi môi trường, tạo `.gitkeep` cho thư mục rỗng; file local của adapter chỉ cập nhật khóa kit quản, không vào `charter.lock`; `bin/charter.py` (mục 4, 12, 14.1) | 2026-12-27 |
 | 2026-12-27 | trao đổi thiết kế | Chốt chi tiết `charter check` / `charter index` (Q15): commit không vai trò chỉ cảnh báo; `[owners]` trong manifest và 3 ngoại lệ quyền; mã luật không có trong manifest là lỗi; nhận diện ISS *Quy trình* chưa tổng hợp; cột mục lục; `.gitignore` của kit (mục 4, 12) | 2026-12-27 |
 | 2026-12-27 | trao đổi thiết kế | Chốt vị trí mẫu (Q16): cây `templates/` phản chiếu cây repo tài liệu của dự án; chuyển mẫu REQ, SPEC, `access*.md`, mẫu theo phase; v0.1.1 (mục 4) | 2026-12-27 |
+| 2026-12-28 | trao đổi thiết kế | Chốt `[owners]` của dự án trong `charter.toml` (Q17) và cột / mục của `glossary.md` (Q18); sửa lỗi link mã hóa URL, ghi đè README viết tay, `check` dừng khi file đã track bị xóa; `[owners]` không chồng lên `doc:`; v0.1.2 (mục 7.10, 7.11, 12) | 2026-12-28 |

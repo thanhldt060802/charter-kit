@@ -257,7 +257,7 @@ Chạy từ gốc repo tài liệu: `.charter/bin/charter <lệnh>`.
 | `init` | Tạo `charter.toml`, khung tài liệu bắt buộc còn thiếu, mục `.gitignore`, `AGENTS.md`, rồi chạy `index`. Không ghi đè tài liệu đã có; chạy lại thì sinh lại `AGENTS.md` |
 | `agent <claude>` | Bật một agent: sinh file mỏng (file điểm vào nạp `AGENTS.md`, khai báo sub-agent, settings), ghi biến môi trường của agent vào cấu hình local, ghi `charter.lock` |
 | `sync` | Sau khi nâng version kit: đối chiếu manifest, sinh lại `AGENTS.md` và file mỏng, xóa file thừa, báo thay đổi luật. **Chưa có ở v0.1.x** (bước 3 của lộ trình); tạm thời chạy lại `init` và `agent <tên>` |
-| `check` | Kiểm tra: `.charter/` sạch và khớp tag; đủ tài liệu bắt buộc; tài liệu khuôn cứng đúng cấu trúc; dòng Cập nhật khớp Lịch sử; link không hỏng; mã luật còn tồn tại; không có secret; `*.local.md`, `src/` được gitignore; file sinh không bị sửa tay; mục lục đã cập nhật; commit có vai trò chỉ đổi file thuộc quyền vai trò đó (mặc định xét commit chưa push, hoặc `--since <ref>`) |
+| `check` | Kiểm tra: `.charter/` sạch và khớp tag; đủ tài liệu bắt buộc; tài liệu khuôn cứng đúng cấu trúc; dòng Cập nhật khớp Lịch sử; link không hỏng; mã luật còn tồn tại; không có secret; `*.local.md`, `src/` được gitignore; file sinh không bị sửa tay; mục lục đã cập nhật; commit có vai trò chỉ đổi file thuộc quyền vai trò đó, gồm cả `[owners]` của dự án (mặc định xét commit chưa push, hoặc `--since <ref>`) |
 | `index` | Sinh mục lục (yêu cầu, spec, phase): trạng thái, phase của từng yêu cầu, trạng thái mốc, vấn đề chưa đóng, ràng buộc đang hiệu lực, góp ý cho quy trình |
 
 ## 5. Agent làm việc thế nào
@@ -329,7 +329,7 @@ Bỏ qua bước không bị ảnh hưởng, nhưng không đi ngược. Mỗi b
 | Tài liệu | Loại | Khuôn | Dùng để | Chủ | Khi nào |
 |---|---|---|---|---|---|
 | `.charter/` | — | — | Bản kit đã ghim tag | Kit | Chỉ khi nâng version |
-| `charter.toml` | Cấu hình | — | Version kit, mã tài liệu → đường dẫn, repo code, chế độ tài khoản agent, script trung tâm | Chủ dự án | `init`; khi đổi cấu hình |
+| `charter.toml` | Cấu hình | — | Version kit, mã tài liệu → đường dẫn, repo code, chế độ tài khoản agent, script trung tâm, đường dẫn ngoài tài liệu của vai trò (`[owners]`, xem dưới bảng) | Chủ dự án | `init`; khi đổi cấu hình |
 | `charter.lock` | Sinh | — | File kit đã sinh + hash, agent đã bật | CLI | Mỗi lần sinh lại |
 | `AGENTS.md` | Sinh | — | Điểm vào chung cho mọi agent: thứ tự đọc, bảng mã tài liệu, vai trò | CLI | `init`, `sync` |
 | `CLAUDE.md`, `.claude/`, `GEMINI.md`, `.gemini/` | Sinh | — | File mỏng theo định dạng từng agent, trỏ về `.charter/` | CLI | `agent`, `sync` |
@@ -347,8 +347,8 @@ Bỏ qua bước không bị ảnh hưởng, nhưng không đi ngược. Mỗi b
 | `docs/release.md` | Sống | Mở | Đánh phiên bản, thứ tự deploy, migration, rollback | `planner` | Đổi quy trình |
 | `docs/releases/<version>.md` | Duyệt | Cứng | Ghi chú một lần phát hành (tùy chọn, từ lần phát hành đầu) | `planner` | Mỗi lần phát hành |
 | `docs/operations.md` | Sống | Mở | Thao tác quản trị, xử lý sự cố đã biết | `implementer` | Thêm thao tác / sự cố |
-| `docs/glossary.md` | Sống | Cứng | Thuật ngữ | `spec-writer` | Có thuật ngữ mới |
-| `*/README.md` (requirements, specs, task-phases) | Sinh | — | Mục lục, trạng thái, vấn đề chưa đóng, góp ý cho quy trình | `charter index` | Khi tài liệu duyệt thay đổi |
+| `docs/glossary.md` | Sống | Cứng | Thuật ngữ. Mỗi bảng bắt đầu bằng `Tiếng Việt \| English \| Mã`, sau đó được thêm cột; được chia mục `##` theo nhóm | `spec-writer` | Có thuật ngữ mới |
+| `*/README.md` (requirements, specs, task-phases) | Sinh | — | Mục lục, trạng thái, vấn đề chưa đóng, góp ý cho quy trình. README viết tay có sẵn ở đây thì kit không ghi đè: chuyển nội dung đi trước | `charter index` | Khi tài liệu duyệt thay đổi |
 | `task-phases/backlog.md` | Sống | Cứng | Việc phát hiện nhưng chưa làm | `planner` | Khi phát hiện; khi phase nhận việc |
 | `task-phases/decisions.md` | Sống (chỉ ghi thêm) | Cứng | Mục lục quyết định `D-<NNN>`: nguồn, *Hiệu lực* / *Thay bởi* | Vai trò làm chủ tài liệu nguồn | Mỗi quyết định |
 | `task-phases/phase-NN/phase.md` | Duyệt | Cứng | Kế hoạch: mục tiêu, DoD, phạm vi, danh sách mốc | `planner` | Lập kế hoạch; khi đổi phạm vi |
@@ -358,6 +358,15 @@ Bỏ qua bước không bị ảnh hưởng, nhưng không đi ngược. Mỗi b
 | `task-phases/phase-NN/summary.md` | Duyệt | Cứng | Tổng kết: DoD, khác so với ban đầu, lỗi, tồn đọng, góp ý cho quy trình | `planner` | Kết thúc phase |
 | `tests/` | Code | — | Bộ kiểm thử hồi quy (tùy chọn) | `tester` | Khi luồng chính thay đổi |
 | `src/<repo>/` | Code (gitignore) | — | Các repo code | `implementer` | Theo mốc, qua nhánh + PR |
+
+**Đường dẫn ngoài tài liệu.** Repo tài liệu có thư mục khác (ví dụ `infrastructure/`, `scripts/`) thì dự án tự khai báo vai trò được sửa trong `charter.toml`:
+
+```toml
+[owners]
+implementer = ["infrastructure/", "scripts/"]
+```
+
+Bảng này cộng thêm vào quyền mặc định của kit, không thay thế; `charter check` dùng khi đối chiếu commit. Không được khai báo `.charter/`, `charter.toml`, `access.md`, `access.local.md`, hay đường dẫn chồng lên thư mục / file tài liệu trong `[docs]` (ví dụ `docs/`, `docs/specs/`, `tests/`).
 
 ## 7. Quy ước tài liệu
 

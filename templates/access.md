@@ -1,6 +1,7 @@
 # Quyền truy cập
 
-<!-- Chủ dự án làm chủ; agent chỉ đề xuất [AS-3b]. Có commit: không ghi giá trị bí mật, giá trị ở access.local.md. -->
+<!-- Chủ dự án làm chủ; agent chỉ đề xuất [AS-3b]. Có commit: không ghi giá trị bí mật, giá trị ở access.local.md.
+     Vai trò nào được sửa đường dẫn ngoài tài liệu (ví dụ infrastructure/, scripts/): dự án tự khai báo ở [owners] trong charter.toml [GP-4b]. -->
 
 ## Ma trận quyền
 
