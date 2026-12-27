@@ -65,7 +65,7 @@ git -C .charter checkout v0.1.0
 ```
 
 - `init` hỏi vài câu (tên dự án, ngôn ngữ, các repo code, script trung tâm) rồi tạo `charter.toml` cùng **khung tài liệu bắt buộc**. Tài liệu theo việc (yêu cầu, spec, phase…) do agent tạo khi tới bước đó.
-- Dùng nhiều agent trong cùng dự án thì chạy `charter agent` cho từng agent, ví dụ thêm `charter agent gemini`. Các bộ file nằm cạnh nhau và dùng chung `AGENTS.md`.
+- Dùng nhiều agent trong cùng dự án thì chạy `charter agent` cho từng agent. Các bộ file nằm cạnh nhau và dùng chung `AGENTS.md`. Ở v0.1.x kit mới có adapter `claude`; adapter `gemini` thuộc bước 3 của lộ trình.
 - Clone repo code vào `src/` theo danh sách `[[repos]]` trong `charter.toml`.
 
 **Người khác clone dự án:**
@@ -254,10 +254,10 @@ Chạy từ gốc repo tài liệu: `.charter/bin/charter <lệnh>`.
 
 | Lệnh | Làm gì |
 |---|---|
-| `init` | Tạo `charter.toml`, khung tài liệu bắt buộc còn thiếu, mục `.gitignore`, `AGENTS.md`. Không ghi đè tài liệu đã có |
-| `agent <claude\|gemini>` | Bật một agent: sinh file mỏng (file điểm vào nạp `AGENTS.md`, khai báo sub-agent, settings), ghi biến môi trường của agent vào cấu hình local, ghi `charter.lock` |
-| `sync` | Sau khi nâng version kit: đối chiếu manifest, sinh lại `AGENTS.md` và file mỏng, xóa file thừa, báo thay đổi luật |
-| `check` | Kiểm tra: `.charter/` sạch và khớp tag; đủ tài liệu bắt buộc; tài liệu khuôn cứng đúng cấu trúc; link không hỏng; không có secret; `*.local.md` được gitignore; commit có vai trò và chỉ đổi file thuộc quyền vai trò đó |
+| `init` | Tạo `charter.toml`, khung tài liệu bắt buộc còn thiếu, mục `.gitignore`, `AGENTS.md`, rồi chạy `index`. Không ghi đè tài liệu đã có; chạy lại thì sinh lại `AGENTS.md` |
+| `agent <claude>` | Bật một agent: sinh file mỏng (file điểm vào nạp `AGENTS.md`, khai báo sub-agent, settings), ghi biến môi trường của agent vào cấu hình local, ghi `charter.lock` |
+| `sync` | Sau khi nâng version kit: đối chiếu manifest, sinh lại `AGENTS.md` và file mỏng, xóa file thừa, báo thay đổi luật. **Chưa có ở v0.1.x** (bước 3 của lộ trình); tạm thời chạy lại `init` và `agent <tên>` |
+| `check` | Kiểm tra: `.charter/` sạch và khớp tag; đủ tài liệu bắt buộc; tài liệu khuôn cứng đúng cấu trúc; dòng Cập nhật khớp Lịch sử; link không hỏng; mã luật còn tồn tại; không có secret; `*.local.md`, `src/` được gitignore; file sinh không bị sửa tay; mục lục đã cập nhật; commit có vai trò chỉ đổi file thuộc quyền vai trò đó (mặc định xét commit chưa push, hoặc `--since <ref>`) |
 | `index` | Sinh mục lục (yêu cầu, spec, phase): trạng thái, phase của từng yêu cầu, trạng thái mốc, vấn đề chưa đóng, ràng buộc đang hiệu lực, góp ý cho quy trình |
 
 ## 5. Agent làm việc thế nào
@@ -386,6 +386,8 @@ git -C .charter checkout v0.2.0
 .charter/bin/charter sync
 ```
 
+Ở v0.1.x chưa có `sync`: sau khi checkout tag mới, sửa `kit_version` trong `charter.toml` thành version mới (`init` giữ nguyên `charter.toml` đã có), rồi chạy lại `charter init`, `charter agent <tên>` và `charter check`.
+
 Kết quả gom vào một PR của dự án. Quy ước version:
 - **patch:** sửa câu chữ;
 - **minor:** thêm luật / tài liệu, tương thích ngược (có bí danh cho mã cũ);
@@ -399,7 +401,7 @@ Kết quả gom vào một PR của dự án. Quy ước version:
 ## 10. Luật không đổi
 
 1. Không sửa `.charter/` trong dự án.
-2. Không sửa tay `AGENTS.md`, `CLAUDE.md`, `.claude/`… (chạy `charter sync`).
+2. Không sửa tay `AGENTS.md`, `CLAUDE.md`, `.claude/`…, trừ `.claude/settings.local.json` (quyền riêng theo máy; agent chỉ quản khóa `env`) (sinh lại bằng `charter init` / `charter agent <tên>`; từ khi có `sync` thì chạy `charter sync`).
 3. `charter init` không ghi đè tài liệu đã có.
 4. Agent không tự merge.
 5. Không có secret trong file có commit.
