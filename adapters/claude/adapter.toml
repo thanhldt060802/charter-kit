@@ -27,4 +27,4 @@ target   = ".claude/settings.json"
 [[files]]
 template  = "settings.local.json"
 target    = ".claude/settings.local.json"
-gitignore = true              # khóa env lấy từ khối env trong access.local.md
+gitignore = true              # file local, phụ thuộc máy: chỉ cập nhật khóa env (từ access.local.md), giữ khóa khác, không ghi vào charter.lock

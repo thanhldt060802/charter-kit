@@ -64,7 +64,7 @@ git -C .charter checkout v0.1.0
 .charter/bin/charter agent claude    # sinh CLAUDE.md + .claude/ (file mỏng), ghi charter.lock
 ```
 
-- `init` hỏi vài câu (tên dự án, ngôn ngữ, các repo code, môi trường, script trung tâm) rồi tạo `charter.toml` cùng **khung tài liệu bắt buộc**. Tài liệu theo việc (yêu cầu, spec, phase…) do agent tạo khi tới bước đó.
+- `init` hỏi vài câu (tên dự án, ngôn ngữ, các repo code, script trung tâm) rồi tạo `charter.toml` cùng **khung tài liệu bắt buộc**. Tài liệu theo việc (yêu cầu, spec, phase…) do agent tạo khi tới bước đó.
 - Dùng nhiều agent trong cùng dự án thì chạy `charter agent` cho từng agent, ví dụ thêm `charter agent gemini`. Các bộ file nằm cạnh nhau và dùng chung `AGENTS.md`.
 - Clone repo code vào `src/` theo danh sách `[[repos]]` trong `charter.toml`.
 
@@ -143,7 +143,7 @@ GIT_COMMITTER_EMAIL=<email của bạn>
 
 Giữ email để GitHub vẫn gắn commit với tài khoản của bạn; thêm `(agent)` vào tên để phân biệt commit của agent với commit của bạn. Repo public thì ai cũng thấy email trong commit; có thể dùng email noreply của GitHub (Settings → Emails).
 
-**Bước 3. Sinh cấu hình agent:** `charter agent claude` đọc khối `env` và ghi vào khóa `env` của `.claude/settings.local.json` (gitignore). Nhờ vậy mọi lệnh agent chạy đều dùng đúng các biến này, không phụ thuộc agent nhớ gõ tiền tố.
+**Bước 3. Sinh cấu hình agent:** `charter agent claude` đọc khối `env` và ghi vào khóa `env` của `.claude/settings.local.json` (gitignore). Nhờ vậy mọi lệnh agent chạy đều dùng đúng các biến này, không phụ thuộc agent nhớ gõ tiền tố. Chạy lại lệnh này chỉ cập nhật khóa `env`; quyền riêng theo máy đặt trong `.claude/settings.local.json` được giữ nguyên. `.claude/settings.json` là file sinh, không sửa tay; quyền chung cho cả dự án ngoài phần kit sinh chưa hỗ trợ.
 
 **Bước 4. Branch protection** cho nhánh nền (`develop` / `main`):
 - bắt buộc qua PR, **số approve yêu cầu = 0**;

@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# CLI charter-kit. Chạy từ gốc repo tài liệu: .charter/bin/charter <lệnh>
+set -euo pipefail
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if ! python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)' 2>/dev/null; then
+  echo "charter: cần Python >= 3.11 (tomllib)" >&2
+  exit 1
+fi
+exec python3 "$here/charter.py" "$@"
