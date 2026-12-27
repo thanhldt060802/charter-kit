@@ -1,0 +1,30 @@
+# Adapter Claude: dịch phần khai báo trung lập của kit sang file mỏng theo định dạng Claude Code (DESIGN mục 14).
+
+name = "claude"
+
+# Nhóm công cụ trung lập → công cụ của Claude (DESIGN mục 9).
+[tools]
+read   = ["Read"]
+search = ["Grep", "Glob"]
+edit   = ["Edit", "Write"]
+shell  = ["Bash"]
+
+# Khuôn → file đích trong dự án.
+[[files]]
+template = "CLAUDE.md"
+target   = "CLAUDE.md"
+
+[[files]]
+template = "agent.md"
+target   = ".claude/agents/{name}.md"
+per_role = true
+skip     = ["orchestrator"]   # agent chính, không sinh sub-agent
+
+[[files]]
+template = "settings.json"
+target   = ".claude/settings.json"
+
+[[files]]
+template  = "settings.local.json"
+target    = ".claude/settings.local.json"
+gitignore = true              # khóa env lấy từ khối env trong access.local.md

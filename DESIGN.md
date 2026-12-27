@@ -6,7 +6,7 @@
 | **Trạng thái** | Đã duyệt |
 | **Tạo** | 2026-12-25 · trao đổi thiết kế với chủ dự án |
 | **Duyệt** | 2026-12-25 · trao đổi thiết kế — duyệt thiết kế, chốt Q1–Q5 |
-| **Cập nhật** | 2026-12-27 · trao đổi thiết kế — Chốt mẫu tài liệu (Q12): tên mục mẫu cố định tiếng Việt, nội dung theo `language`, bộ mẫu `en` để backlog kit; thân ghi chú phát hành 4 mục; REQ có dòng Liên quan, mục Bổ sung sau Nguyên văn; bảng đầu và trạng thái `summary.md`; event cùng dạng bảng với endpoint (mục 7.3, 7.7, 7.11) |
+| **Cập nhật** | 2026-12-27 · trao đổi thiết kế — Chốt `AGENTS.md`, adapter `claude`, `manifest.toml` (Q13): dòng "Sinh bởi…" ở v0.x ghi lệnh sinh lại thật; `init` tạo `repositories/<repo>.md`, thêm `.gitignore`, chạy `index`; manifest giữ dữ liệu cho CLI; adapter chặn ghi `.charter/` (Claude: `Edit(/.charter/**)`); thứ tự `tools` theo nhóm (mục 4, 12, 14) |
 
 > Tài liệu này dùng luôn khuôn *tài liệu duyệt* mà kit định nghĩa (bảng đầu + Lịch sử ở cuối).
 
@@ -86,7 +86,7 @@ charter-kit/
 ├── DESIGN.md                           # tài liệu này
 ├── CHANGELOG.md                        # thay đổi + nguồn góp ý + hướng dẫn migration theo version
 ├── backlog.md                          # góp ý từ các dự án đã chọn xử lý (kèm nguồn)
-├── manifest.toml                       # mã tài liệu, mã mục rule, bí danh, deprecated của version này
+├── manifest.toml                       # mã tài liệu (đường dẫn mặc định, bắt buộc, khuôn, mẫu), mẫu theo việc, mã mục rule, bí danh, deprecated của version này
 ├── rules/
 │   ├── 00-index.md                     # bản đồ: việc gì → đọc rule / tài liệu nào
 │   ├── 01-architecture.md
@@ -864,8 +864,8 @@ Viết bằng bash + Python 3 thư viện chuẩn, không cần cài thêm. Ch�
 
 | Lệnh | Làm gì |
 |---|---|
-| `init` | Hỏi vài câu (tên dự án, ngôn ngữ, repo code, môi trường, script trung tâm) → tạo `charter.toml` + **khung tài liệu bắt buộc còn thiếu** (tài liệu sống, `backlog.md`, `decisions.md`, `access*.md`, thư mục `requirements/`, `specs/`, `contracts/`), thêm mục `.gitignore`; sinh `AGENTS.md`. Không ghi đè tài liệu đã có. Tài liệu **theo việc** (REQ, SPEC, phase, file mốc, test, summary) và **tùy chọn** (prototype, checkpoint, `releases/`, `tests/`) do vai trò chủ tạo từ mẫu khi bước đó xảy ra |
-| `agent <claude\|gemini>` | Bật một agent: sinh file mỏng theo adapter (file điểm vào nạp `AGENTS.md`, khai báo sub-agent, settings); ghi `charter.lock`. Chạy cho nhiều agent trong cùng dự án được. Agent đọc thẳng `AGENTS.md` (Codex…) không cần lệnh này |
+| `init` | Hỏi vài câu (tên dự án, ngôn ngữ, repo code, môi trường, script trung tâm) → tạo `charter.toml` + **khung tài liệu bắt buộc còn thiếu** (tài liệu sống, `repositories/<repo>.md` cho từng repo khai báo, `backlog.md`, `decisions.md`, `access*.md`, thư mục `requirements/`, `specs/`, `contracts/`; `contracts/<service>.md`, `errors.md` do `implementer` tạo khi có contract / mã lỗi đầu tiên), thêm `src/` và `*.local.md` vào `.gitignore`; sinh `AGENTS.md`; cuối cùng chạy `index` để có mục lục. Không ghi đè tài liệu đã có; `AGENTS.md` là file sinh nên chạy lại `init` thì sinh lại. Tài liệu **theo việc** (REQ, SPEC, phase, file mốc, test, summary) và **tùy chọn** (prototype, checkpoint, `releases/`, `tests/`) do vai trò chủ tạo từ mẫu khi bước đó xảy ra |
+| `agent <claude\|gemini>` | Bật một agent: sinh file mỏng theo adapter (file điểm vào nạp `AGENTS.md`, khai báo sub-agent, settings); thêm file local của adapter vào `.gitignore` (Claude: `.claude/settings.local.json`); ghi `charter.lock`. Chạy cho nhiều agent trong cùng dự án được. Agent đọc thẳng `AGENTS.md` (Codex…) không cần lệnh này |
 | `sync` | Dùng sau khi nâng version kit (mục 13.1) |
 | `check` | Kiểm tra: `.charter/` sạch và khớp tag; đủ tài liệu bắt buộc; tài liệu khuôn cứng đúng cấu trúc (bảng đầu, các mục bắt buộc); tài liệu khuôn mở chỉ kiểm có mặt; Cập nhật khớp dòng cuối Lịch sử; link không hỏng; mã cũ còn sót; secret; gitignore; mục lục đã cập nhật; commit có vai trò và chỉ đổi file thuộc quyền vai trò đó |
 | `index` | Đọc bảng đầu tài liệu duyệt → sinh mục lục `docs/requirements/README.md` (kèm phase suy ra từ REQ → SPEC → phase), `docs/specs/README.md`, `task-phases/README.md` (phase, trạng thái từng mốc từ file mốc, vấn đề ISS chưa đóng, ràng buộc *Hiệu lực* trong decisions; **góp ý cho quy trình** gom từ mọi `summary.md` + ISS nhãn *Quy trình* chưa tổng hợp) |
@@ -981,11 +981,13 @@ checkout tag mới + charter sync ◄────────────
 | `AGENTS.md` | `charter init` (cập nhật bởi `sync`) | **Điểm vào chung mọi agent:** thứ tự đọc ở đầu phiên, bảng *Mã tài liệu* → đường dẫn (từ `charter.toml`), trỏ tới `.charter/rules/00-index.md`, danh sách vai trò (`.charter/agents/`), nơi xem ràng buộc đang hiệu lực. Codex và các công cụ đọc `AGENTS.md` dùng được ngay |
 | `CLAUDE.md` | `charter agent claude` | Rất ngắn: nạp `AGENTS.md` (`@AGENTS.md`) + ghi chú riêng cho Claude. Claude Code đọc `CLAUDE.md`, không tự đọc `AGENTS.md` |
 | `.claude/agents/<vai-trò>.md` | `charter agent claude` | Khai báo sub-agent theo định dạng Claude (frontmatter); thân trỏ về `.charter/agents/<vai-trò>.md`. Chỉ sinh cho 5 sub-agent; `orchestrator` là agent chính nên không sinh file này, `AGENTS.md` yêu cầu agent chính làm theo `.charter/agents/orchestrator.md` |
-| `.claude/settings.json` | `charter agent claude` | Quyền mặc định của Claude (ánh xạ từ `access.md` khi được) |
+| `.claude/settings.json` | `charter agent claude` | Quyền mặc định của Claude: `permissions.deny` chặn ghi `.charter/` (`Edit(/.charter/**)`; luật `Edit` của Claude phủ mọi công cụ ghi file, gồm `Write`); `allow` để rỗng |
 | `.claude/settings.local.json` | `charter agent claude` | Biến môi trường của agent (khóa `env`: `GH_CONFIG_DIR`, `GIT_AUTHOR_*`, `GIT_COMMITTER_*`), lấy từ khối `env` trong `access.local.md` (mục 10.1). Gitignore |
 | `GEMINI.md` + `.gemini/` | `charter agent gemini` | Tương tự Claude: nạp `AGENTS.md` + phần riêng Gemini; vai trò thành chế độ làm việc nếu không hỗ trợ sub-agent |
 
-Mọi file sinh ra có dòng đầu: *Sinh bởi charter-kit vX.Y.Z — không sửa tay, chạy `charter sync`*.
+**Chặn ghi `.charter/`:** adapter chặn ghi `.charter/` nếu agent có cơ chế quyền. Agent không có adapter (đọc thẳng `AGENTS.md`) thì không chặn cứng. Luật cấm ghi vẫn áp cho mọi agent qua rules, `charter check` và `reviewer`.
+
+Mọi file sinh ra có dòng đầu: *Sinh bởi charter-kit vX.Y.Z — không sửa tay, chạy `charter sync`*. Khi chưa có `sync` (v0.x), dòng này ghi lệnh thật sự sinh lại file: `AGENTS.md` → `charter init`, file của adapter → `charter agent <tên>`. File JSON không có chú thích nên không có dòng này; `charter.lock` ghi kèm hash.
 
 ### 14.2. File mỏng, không symlink
 
@@ -995,7 +997,7 @@ Ví dụ `.claude/agents/implementer.md`:
 ---
 name: implementer
 description: Triển khai một mốc trong phase theo spec và kế hoạch đã duyệt
-tools: Read, Edit, Write, Bash, Grep, Glob
+tools: Read, Grep, Glob, Edit, Write, Bash
 ---
 <!-- Sinh bởi charter-kit v1.0.0 — không sửa tay, chạy `charter sync` -->
 Đọc và làm đúng theo `.charter/agents/implementer.md`.
@@ -1043,6 +1045,7 @@ tools: Read, Edit, Write, Bash, Grep, Glob
 | Q10 | Chi tiết vai trò agents | (2026-12-27) Công cụ 4 nhóm `read` / `search` / `edit` / `shell`; giữ khai báo ở `orchestrator`, adapter bỏ qua khi sinh sub-agent; chỉ `orchestrator` cấp mã ISS, bằng chứng không ghi mã, cột Nguồn trỏ về bằng chứng; SPEC `Hiện hành` / REQ `Hoàn thành` chuyển lúc tổng kết phase; `implementer` đặt `Chờ PR` / `Đã merge`; `orchestrator` chạy `charter index` + `charter check` trước commit / PR repo tài liệu; vai trò có `shell` tự commit, `orchestrator` commit hộ `spec-writer` / `planner` và mở PR; nhánh repo tài liệu; luồng duyệt (mục 6.4, 7.3, 9, 11) |
 | Q11 | Nhánh repo tài liệu cho ghi chép sau merge | (2026-12-27) Bản gộp: chỉ tách nhánh khi nội dung cần duyệt hoặc phải merge cùng code. `Đã merge`, *Kiểm trên dev* / `Đã kiểm trên dev`, dòng *Vấn đề* sau merge đi `phase-<NN>/dev` (một PR mở sẵn, cộng dồn); `test.md` + `summary.md` + chuyển trạng thái SPEC / REQ đi `phase-<NN>/close`; ISS sửa tài liệu đi `phase-<NN>/iss-<k>`, commit `ISS-<NN>-<k> [<vai-trò>]: …` (mục 11) |
 | Q12 | Chi tiết mẫu tài liệu | (2026-12-27) Chủ dự án duyệt: tên mục và bảng đầu của mẫu cố định tiếng Việt, nội dung theo `language`, `charter check` kiểm theo tên tiếng Việt, bộ mẫu `en` ghi vào backlog kit (mục 7.11); ghi chú phát hành gồm Bộ phiên bản → Nội dung → Thứ tự deploy và migration → Rollback (mục 7.3). Phiên thiết kế trả lời, chủ dự án duyệt lúc commit: giữ tên file mẫu và tiêu đề `test.md` / `summary.md`; `summary.md` bỏ dòng Ngày, có Tạo / Cập nhật / Lịch sử, trạng thái `Nháp` → `Chờ duyệt` → `Đã duyệt`; bảng "Tài liệu \| Chuyển sang"; Lịch sử file mốc không có cột Duyệt; REQ có dòng Liên quan, mục Bổ sung ngay sau Nguyên văn; cột `errors.md` Mã \| HTTP \| Mô tả, glossary Tiếng Việt \| English \| Mã, backlog xóa dòng khi phase nhận việc, tên mục `access.md`; event cùng dạng bảng endpoint (mục 7.7); không thêm mẫu PR |
+| Q13 | Chi tiết `AGENTS.md`, adapter `claude`, `manifest.toml` | (2026-12-27) Chủ dự án duyệt: adapter chặn ghi `.charter/` nếu agent có cơ chế quyền; adapter `claude` sinh `.claude/settings.json` với `permissions.deny` = `Edit(/.charter/**)`, `allow` rỗng; hook pre-commit để backlog kit (mục 14.1). Phiên thiết kế trả lời, chủ dự án duyệt lúc commit: dòng "Sinh bởi…" ở v0.x ghi lệnh sinh lại thật (`charter init` / `charter agent <tên>`), `init` chạy lại sinh lại `AGENTS.md` (mục 12, 14.1); file JSON không có dòng này, `charter.lock` ghi hash; `CLAUDE.md` có một câu ghi chú riêng; manifest giữ đường dẫn mặc định, bắt buộc, khuôn, mẫu và mẫu theo việc (mục 4); `init` tạo `repositories/<repo>.md` từng repo, không tạo file contract, thêm `src/`, `*.local.md` vào `.gitignore`, chạy `index` ở cuối; `agent claude` thêm `.claude/settings.local.json` vào `.gitignore`; thứ tự `tools` theo nhóm (mục 14.2) |
 
 ## Lịch sử
 
@@ -1065,3 +1068,4 @@ tools: Read, Edit, Write, Bash, Grep, Glob
 | 2026-12-27 | trao đổi thiết kế | Chốt vai trò agents (Q10): 4 nhóm công cụ trung lập, adapter bỏ qua `orchestrator`; chỉ `orchestrator` cấp mã ISS, cột Nguồn trỏ về bằng chứng; SPEC `Hiện hành` / REQ `Hoàn thành` chuyển lúc tổng kết phase; `orchestrator` chạy `charter index` + `charter check` trước commit / PR repo tài liệu; ai commit, push, mở PR; nhánh repo tài liệu; luồng duyệt (mục 6.1, 6.4, 7.3, 9, 10.1, 11) | 2026-12-27 |
 | 2026-12-27 | trao đổi thiết kế | Chốt nhánh repo tài liệu bản gộp (Q11): chỉ tách nhánh khi cần duyệt hoặc phải merge cùng code; ghi chép sau merge gộp vào `phase-<NN>/dev` (một PR mở sẵn, cộng dồn); đóng phase trên `phase-<NN>/close` (thay `phase-<NN>/summary`); commit ISS dạng `ISS-<NN>-<k> [<vai-trò>]: …`; `orchestrator` xét điều kiện sang bước 7 trên nhánh `dev`; SPEC `Hiện hành` ghi rõ "đã lên dev"; làm rõ theo nguyên tắc trên: trạng thái phase đổi trên nhánh của bước gây ra nó (mục 6.1, 7.3, 11) | 2026-12-27 |
 | 2026-12-27 | trao đổi thiết kế | Chốt mẫu tài liệu (Q12): tên mục mẫu cố định tiếng Việt, nội dung theo `language`, bộ mẫu `en` để backlog kit; thân ghi chú phát hành 4 mục; REQ có dòng Liên quan, mục Bổ sung sau Nguyên văn; bảng đầu và trạng thái `summary.md`; event cùng dạng bảng với endpoint (mục 7.3, 7.7, 7.11) | 2026-12-27 |
+| 2026-12-27 | trao đổi thiết kế | Chốt `AGENTS.md`, adapter `claude`, `manifest.toml` (Q13): dòng "Sinh bởi…" ở v0.x ghi lệnh sinh lại thật; `init` tạo `repositories/<repo>.md`, thêm `.gitignore`, chạy `index`; manifest giữ dữ liệu cho CLI; adapter chặn ghi `.charter/` (Claude: `Edit(/.charter/**)`); thứ tự `tools` theo nhóm (mục 4, 12, 14) | 2026-12-27 |

@@ -1,0 +1,171 @@
+# Manifest của charter-kit: mã tài liệu, mã mục rule, bí danh, deprecated của version này (DESIGN mục 4, 13.1).
+
+version = "0.1.0"
+
+# Mã tài liệu chuẩn [IX-2a]. default: đường dẫn mặc định cho charter.toml; required: init tạo khi còn thiếu;
+# shape: cứng / mở (khuôn, DESIGN 7.11) hoặc thư mục; template: mẫu trong templates/.
+
+[docs.requirements]
+default  = "docs/requirements/"
+required = true
+shape    = "thư mục"
+template = "docs/requirement.md"
+
+[docs.specs]
+default  = "docs/specs/"
+required = true
+shape    = "thư mục"
+template = "docs/spec.md"
+
+[docs.prototypes]
+default  = "docs/prototypes/"
+required = false
+shape    = "thư mục"
+
+[docs.contracts]
+default  = "docs/contracts/"
+required = true
+shape    = "thư mục"
+template = "docs/contracts/service.md"
+
+[docs.architecture]
+default  = "docs/architecture.md"
+required = true
+shape    = "mở"
+template = "docs/architecture.md"
+
+[docs.repositories]
+default  = "docs/repositories/"
+required = true
+shape    = "thư mục"
+template = "docs/repositories/repo.md"
+
+[docs.development]
+default  = "docs/development.md"
+required = true
+shape    = "mở"
+template = "docs/development.md"
+
+[docs.deployment]
+default  = "docs/deployment.md"
+required = true
+shape    = "mở"
+template = "docs/deployment.md"
+
+[docs.release]
+default  = "docs/release.md"
+required = true
+shape    = "mở"
+template = "docs/release.md"
+
+[docs.releases]
+default  = "docs/releases/"
+required = false
+shape    = "thư mục"
+template = "docs/releases/release-note.md"
+
+[docs.operations]
+default  = "docs/operations.md"
+required = true
+shape    = "mở"
+template = "docs/operations.md"
+
+[docs.glossary]
+default  = "docs/glossary.md"
+required = true
+shape    = "cứng"
+template = "docs/glossary.md"
+
+[docs.phases]
+default  = "task-phases/"
+required = true
+shape    = "thư mục"
+
+[docs.backlog]
+default  = "task-phases/backlog.md"
+required = true
+shape    = "cứng"
+template = "task-phases/backlog.md"
+
+[docs.decisions]
+default  = "task-phases/decisions.md"
+required = true
+shape    = "cứng"
+template = "task-phases/decisions.md"
+
+[docs.tests]
+default  = "tests/"
+required = false
+shape    = "thư mục"
+
+[docs.access]
+default  = "access.md"
+required = true
+shape    = "cứng"
+template = "access/access.md"
+
+# Mẫu theo việc và tùy chọn: vai trò chủ tạo từ mẫu khi tới bước đó [DC-10a]; init không tạo.
+[task_templates]
+phase      = "task-phases/phase.md"
+milestone  = "task-phases/milestone.md"
+checkpoint = "task-phases/checkpoint.md"
+test       = "task-phases/test.md"
+summary    = "task-phases/summary.md"
+contract_errors = "docs/contracts/errors.md"
+access_local    = "access/access.local.md"
+
+# Mã mục rule của version này [IX-2b].
+
+[rules.IX]
+file  = "00-index.md"
+codes = ["IX-1a", "IX-1b", "IX-1c", "IX-2a", "IX-2b", "IX-4a"]
+
+[rules.AR]
+file  = "01-architecture.md"
+codes = ["AR-1a", "AR-2a", "AR-2b"]
+
+[rules.RP]
+file  = "02-repositories.md"
+codes = ["RP-1a", "RP-1b", "RP-1c", "RP-2a", "RP-3a", "RP-3b"]
+
+[rules.RS]
+file  = "03-requirements-and-specs.md"
+codes = ["RS-1a", "RS-1b", "RS-1c", "RS-2a", "RS-2b", "RS-3a", "RS-3b", "RS-3c", "RS-3d", "RS-4a", "RS-5a", "RS-5b", "RS-5c", "RS-5d", "RS-5e", "RS-5f", "RS-6a", "RS-6b", "RS-6c"]
+
+[rules.EN]
+file  = "04-environments.md"
+codes = ["EN-1a", "EN-1b", "EN-2a", "EN-2b", "EN-3a", "EN-4a"]
+
+[rules.RL]
+file  = "05-release.md"
+codes = ["RL-1a", "RL-1b", "RL-1c", "RL-2a"]
+
+[rules.OP]
+file  = "06-operations.md"
+codes = ["OP-1a", "OP-2a", "OP-2b"]
+
+[rules.WF]
+file  = "07-workflow.md"
+codes = ["WF-1a", "WF-1b", "WF-1c", "WF-1d", "WF-1e", "WF-2a", "WF-2b", "WF-2c", "WF-2d", "WF-2e", "WF-2f", "WF-3a", "WF-3b", "WF-3c", "WF-3d", "WF-3e", "WF-3f", "WF-4a", "WF-4b", "WF-5a", "WF-5b", "WF-5c", "WF-5d", "WF-6a", "WF-6b", "WF-6c", "WF-6d", "WF-6e", "WF-7a", "WF-7b", "WF-7c", "WF-8a", "WF-9a", "WF-9b", "WF-9c", "WF-10a", "WF-10b", "WF-10c", "WF-10d", "WF-11a", "WF-11b", "WF-12a", "WF-12b", "WF-12c"]
+
+[rules.AS]
+file  = "08-access-and-safety.md"
+codes = ["AS-1a", "AS-1b", "AS-1c", "AS-2a", "AS-2b", "AS-3a", "AS-3b", "AS-4a", "AS-5a", "AS-6a", "AS-6b", "AS-6c", "AS-7a", "AS-8a"]
+
+[rules.GP]
+file  = "09-git-and-pr.md"
+codes = ["GP-1a", "GP-1b", "GP-1c", "GP-2a", "GP-3a", "GP-4a", "GP-4b", "GP-4c", "GP-4d", "GP-5a", "GP-5b", "GP-5c", "GP-6a"]
+
+[rules.DC]
+file  = "10-documentation.md"
+codes = ["DC-1a", "DC-2a", "DC-2b", "DC-2c", "DC-3a", "DC-4a", "DC-4b", "DC-4c", "DC-5a", "DC-6a", "DC-7a", "DC-7b", "DC-8a", "DC-8b", "DC-8c", "DC-9a", "DC-9b", "DC-9c", "DC-10a", "DC-10b", "DC-11a", "DC-11b"]
+
+[rules.RT]
+file  = "11-reporting.md"
+codes = ["RT-1a", "RT-1b", "RT-2a"]
+
+# Bí danh mã cũ → mã mới (mã tài liệu hoặc mã mục rule). Chưa có ở version đầu.
+[aliases]
+
+# Tài liệu / mã bị bỏ, kèm hướng dẫn migration. Chưa có ở version đầu.
+[deprecated]
