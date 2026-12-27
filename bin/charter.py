@@ -577,23 +577,24 @@ def template_for(config, rel):
         return None
     def inside(code):
         return rel.startswith(d[code])
+    docs, tasks = MANIFEST["docs"], MANIFEST["task_templates"]
     if inside("requirements") and p.name.startswith("REQ-"):
-        return "docs/requirement.md"
+        return docs["requirements"]["template"]
     if inside("specs") and p.name.startswith("SPEC-"):
-        return "docs/spec.md"
+        return docs["specs"]["template"]
     if inside("releases") and p.suffix == ".md":
-        return "docs/releases/release-note.md"
+        return docs["releases"]["template"]
     if inside("contracts") and p.suffix == ".md":
-        return "docs/contracts/errors.md" if p.name == "errors.md" else "docs/contracts/service.md"
+        return tasks["contract_errors"] if p.name == "errors.md" else docs["contracts"]["template"]
     if inside("repositories") and p.suffix == ".md":
-        return "docs/repositories/repo.md"
+        return docs["repositories"]["template"]
     if inside("phases") and p.parent.name.startswith("phase-"):
         if p.name in ("phase.md", "test.md", "summary.md"):
-            return f"task-phases/{p.name}"
+            return tasks[p.stem]
         if re.match(r"m\d+-", p.name):
-            return "task-phases/milestone.md"
+            return tasks["milestone"]
         if p.name.startswith("cp-"):
-            return "task-phases/checkpoint.md"
+            return tasks["checkpoint"]
     for code in ("glossary", "backlog", "decisions", "access"):
         if rel == d[code]:
             return MANIFEST["docs"][code]["template"]
@@ -610,9 +611,9 @@ def check_structure(rel, template, errors):
     tpl = read_md(KIT / "templates" / template)
     if list(doc["header"]) != list(tpl["header"]):
         errors.append(f"{rel}: bảng đầu phải có đúng các dòng {', '.join(tpl['header']) or '(không có)'} theo thứ tự [DC-9a]")
-    if template == "docs/contracts/service.md":
+    if template == MANIFEST["docs"]["contracts"]["template"]:
         return doc
-    sections = [s for s in doc["sections"] if not (template == "docs/requirement.md" and s.startswith("Bổ sung "))]
+    sections = [s for s in doc["sections"] if not (template == MANIFEST["docs"]["requirements"]["template"] and s.startswith("Bổ sung "))]
     if not is_subsequence(sections, tpl["sections"]):
         errors.append(f"{rel}: mục phải nằm trong {' → '.join(tpl['sections'])}, đúng thứ tự, không thêm mục [DC-9a]")
     if "Lịch sử" in tpl["sections"] and "Lịch sử" not in doc["sections"]:

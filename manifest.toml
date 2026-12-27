@@ -1,6 +1,6 @@
 # Manifest của charter-kit: mã tài liệu, mã mục rule, bí danh, deprecated của version này (DESIGN mục 4, 13.1).
 
-version = "0.1.0"
+version = "0.1.1"
 
 # Mã tài liệu chuẩn [IX-2a]. default: đường dẫn mặc định cho charter.toml; required: init tạo khi còn thiếu;
 # shape: cứng / mở (khuôn, DESIGN 7.11) hoặc thư mục; template: mẫu trong templates/.
@@ -9,13 +9,13 @@ version = "0.1.0"
 default  = "docs/requirements/"
 required = true
 shape    = "thư mục"
-template = "docs/requirement.md"
+template = "docs/requirements/requirement.md"
 
 [docs.specs]
 default  = "docs/specs/"
 required = true
 shape    = "thư mục"
-template = "docs/spec.md"
+template = "docs/specs/spec.md"
 
 [docs.prototypes]
 default  = "docs/prototypes/"
@@ -102,17 +102,17 @@ shape    = "thư mục"
 default  = "access.md"
 required = true
 shape    = "cứng"
-template = "access/access.md"
+template = "access.md"
 
 # Mẫu theo việc và tùy chọn: vai trò chủ tạo từ mẫu khi tới bước đó [DC-10a]; init không tạo.
 [task_templates]
-phase      = "task-phases/phase.md"
-milestone  = "task-phases/milestone.md"
-checkpoint = "task-phases/checkpoint.md"
-test       = "task-phases/test.md"
-summary    = "task-phases/summary.md"
+phase      = "task-phases/phase/phase.md"
+milestone  = "task-phases/phase/milestone.md"
+checkpoint = "task-phases/phase/checkpoint.md"
+test       = "task-phases/phase/test.md"
+summary    = "task-phases/phase/summary.md"
 contract_errors = "docs/contracts/errors.md"
-access_local    = "access/access.local.md"
+access_local    = "access.local.md"
 
 # Mã mục rule của version này [IX-2b].
 

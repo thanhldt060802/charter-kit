@@ -2,6 +2,17 @@
 
 Thay đổi của charter-kit theo version, kèm nguồn góp ý và hướng dẫn migration (DESIGN mục 13).
 
+## v0.1.1 — 2026-12-27
+
+Patch: chỉ đổi vị trí file mẫu, nội dung mẫu không đổi (DESIGN Q16).
+
+- Cây `templates/` phản chiếu cây repo tài liệu của dự án: `docs/requirements/requirement.md`, `docs/specs/spec.md`, `access.md` và `access.local.md` ở gốc `templates/`, mẫu theo phase trong `task-phases/phase/`.
+- `manifest.toml` trỏ tới vị trí mới.
+
+Migration: không có. Dự án chỉ nâng version theo README §9 (checkout tag, sửa `kit_version` trong `charter.toml`, chạy lại `init`, `agent <tên>`, `check`).
+
+Nguồn góp ý: chủ dự án xem lại kit sau v0.1.0.
+
 ## v0.1.0 — 2026-12-27
 
 Bản MVP (DESIGN mục 16, bước 1).

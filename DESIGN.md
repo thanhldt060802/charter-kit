@@ -6,7 +6,7 @@
 | **Trạng thái** | Đã duyệt |
 | **Tạo** | 2026-12-25 · trao đổi thiết kế với chủ dự án |
 | **Duyệt** | 2026-12-25 · trao đổi thiết kế — duyệt thiết kế, chốt Q1–Q5 |
-| **Cập nhật** | 2026-12-27 · trao đổi thiết kế — Chốt chi tiết `charter check` / `charter index` (Q15): commit không vai trò chỉ cảnh báo; `[owners]` trong manifest và 3 ngoại lệ quyền; mã luật không có trong manifest là lỗi; nhận diện ISS *Quy trình* chưa tổng hợp; cột mục lục; `.gitignore` của kit (mục 4, 12) |
+| **Cập nhật** | 2026-12-27 · trao đổi thiết kế — Chốt vị trí mẫu (Q16): cây `templates/` phản chiếu cây repo tài liệu của dự án; chuyển mẫu REQ, SPEC, `access*.md`, mẫu theo phase; v0.1.1 (mục 4) |
 
 > Tài liệu này dùng luôn khuôn *tài liệu duyệt* mà kit định nghĩa (bảng đầu + Lịch sử ở cuối).
 
@@ -108,10 +108,18 @@ charter-kit/
 │   ├── implementer.md
 │   ├── reviewer.md
 │   └── tester.md
-├── templates/
-│   ├── docs/                           # mẫu mọi tài liệu trong docs/ (khuôn cứng hoặc khuôn mở — mục 7.11)
-│   ├── task-phases/                    # backlog, decisions, phase, file mốc, checkpoint, test, summary
-│   ├── access/                         # access.md, access.local.md
+├── templates/                          # phản chiếu cây repo tài liệu của dự án (mục 5): tài liệu đứng một mình ở thư mục cha, loại nhiều file ở thư mục tương ứng
+│   ├── docs/                           # mẫu tài liệu trong docs/ (khuôn cứng hoặc khuôn mở — mục 7.11)
+│   │   ├── requirements/requirement.md
+│   │   ├── specs/spec.md
+│   │   ├── contracts/                  # service.md, errors.md
+│   │   ├── repositories/repo.md
+│   │   ├── releases/release-note.md
+│   │   └── architecture.md, development.md, deployment.md, release.md, operations.md, glossary.md
+│   ├── task-phases/
+│   │   ├── backlog.md, decisions.md
+│   │   └── phase/                      # phase, file mốc (milestone), checkpoint, test, summary
+│   ├── access.md, access.local.md
 │   └── AGENTS.md                       # khuôn điểm vào chung (init sinh, sync cập nhật)
 ├── adapters/                           # khuôn file mỏng theo định dạng từng agent
 │   ├── claude/                         # → CLAUDE.md, .claude/agents/*.md (frontmatter), .claude/settings.json
@@ -1055,6 +1063,7 @@ tools: Read, Grep, Glob, Edit, Write, Bash
 | Q13 | Chi tiết `AGENTS.md`, adapter `claude`, `manifest.toml` | (2026-12-27) Chủ dự án duyệt: adapter chặn ghi `.charter/` nếu agent có cơ chế quyền; adapter `claude` sinh `.claude/settings.json` với `permissions.deny` = `Edit(/.charter/**)`, `allow` rỗng; hook pre-commit để backlog kit (mục 14.1). Phiên thiết kế trả lời, chủ dự án duyệt lúc commit: dòng "Sinh bởi…" ở v0.x ghi lệnh sinh lại thật (`charter init` / `charter agent <tên>`), `init` chạy lại sinh lại `AGENTS.md` (mục 12, 14.1); file JSON không có dòng này, `charter.lock` ghi hash; `CLAUDE.md` có một câu ghi chú riêng; manifest giữ đường dẫn mặc định, bắt buộc, khuôn, mẫu và mẫu theo việc (mục 4); `init` tạo `repositories/<repo>.md` từng repo, không tạo file contract, thêm `src/`, `*.local.md` vào `.gitignore`, chạy `index` ở cuối; `agent claude` thêm `.claude/settings.local.json` vào `.gitignore`; thứ tự `tools` theo nhóm (mục 14.2) |
 | Q14 | Chi tiết `charter init` / `charter agent` | (2026-12-27) Phiên thiết kế trả lời, chủ dự án duyệt lúc commit: thêm khóa `project` và khối `[agent]` mặc định `personal` / `origin` vào `charter.toml` (init không hỏi chế độ); init bỏ câu hỏi môi trường (ở ma trận `access.md`); thư mục bắt buộc còn rỗng có `.gitkeep`; `bin/charter.py` cạnh `bin/charter` (mục 4); file local của adapter (`gitignore = true`, ví dụ `.claude/settings.local.json`) chỉ cập nhật khóa `env`, giữ khóa khác, không ghi vào `charter.lock` (mục 14.1); quyền chung cho cả dự án ngoài phần kit sinh để backlog kit |
 | Q15 | Chi tiết `charter check` / `charter index` | (2026-12-27) Phiên thiết kế trả lời, chủ dự án duyệt lúc commit: commit không có `[<vai-trò>]:` chỉ cảnh báo, commit có vai trò thì kiểm quyền đầy đủ; phạm vi mặc định là commit chưa push hoặc `--since <ref>`; bảng `[owners]` trong manifest với 3 ngoại lệ (mục lục, `decisions.md`, file mốc) (mục 12); 6 mẫu secret, không đoán theo từ khóa; ISS *Quy trình* chưa tổng hợp = cột Phân loại có "Quy trình" và phase chưa có `summary.md`; mã `[XX-nx]` không có trong manifest là lỗi, có bí danh thì gợi ý mã mới; cột các bảng mục lục do CLI đặt; `.gitignore` của kit (mục 4) |
+| Q16 | Vị trí file trong `templates/` | (2026-12-27) Chủ dự án duyệt: cây `templates/` phản chiếu đúng cây repo tài liệu của dự án (mục 5): tài liệu đứng một mình ở thư mục cha, loại có nhiều file trong một thư mục thì mẫu nằm trong thư mục tương ứng. Chuyển `docs/requirement.md` → `docs/requirements/`, `docs/spec.md` → `docs/specs/`, `access/access*.md` → gốc `templates/`, mẫu phase / file mốc / checkpoint / test / summary → `task-phases/phase/`; giữ tên thư mục `releases/` (khớp `doc:releases`, không trùng `release.md`). Phát hành v0.1.1 (mục 4) |
 
 ## Lịch sử
 
@@ -1080,3 +1089,4 @@ tools: Read, Grep, Glob, Edit, Write, Bash
 | 2026-12-27 | trao đổi thiết kế | Chốt `AGENTS.md`, adapter `claude`, `manifest.toml` (Q13): dòng "Sinh bởi…" ở v0.x ghi lệnh sinh lại thật; `init` tạo `repositories/<repo>.md`, thêm `.gitignore`, chạy `index`; manifest giữ dữ liệu cho CLI; adapter chặn ghi `.charter/` (Claude: `Edit(/.charter/**)`); thứ tự `tools` theo nhóm (mục 4, 12, 14) | 2026-12-27 |
 | 2026-12-27 | trao đổi thiết kế | Chốt chi tiết `init` / `agent` (Q14): `project` và `[agent]` mặc định trong `charter.toml`; `init` không hỏi môi trường, tạo `.gitkeep` cho thư mục rỗng; file local của adapter chỉ cập nhật khóa kit quản, không vào `charter.lock`; `bin/charter.py` (mục 4, 12, 14.1) | 2026-12-27 |
 | 2026-12-27 | trao đổi thiết kế | Chốt chi tiết `charter check` / `charter index` (Q15): commit không vai trò chỉ cảnh báo; `[owners]` trong manifest và 3 ngoại lệ quyền; mã luật không có trong manifest là lỗi; nhận diện ISS *Quy trình* chưa tổng hợp; cột mục lục; `.gitignore` của kit (mục 4, 12) | 2026-12-27 |
+| 2026-12-27 | trao đổi thiết kế | Chốt vị trí mẫu (Q16): cây `templates/` phản chiếu cây repo tài liệu của dự án; chuyển mẫu REQ, SPEC, `access*.md`, mẫu theo phase; v0.1.1 (mục 4) | 2026-12-27 |
