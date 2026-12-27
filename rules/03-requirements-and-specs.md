@@ -27,7 +27,7 @@ Cấu trúc bảng đầu, các mục thân của từng loại: theo mẫu tron
 
 - **[RS-3a]** Trạng thái REQ: `Đang phân tích` → `Đã tách spec` → `Đã phủ đủ` → `Hoàn thành`; hoặc `Hủy` / `Trùng với REQ-x`.
   - `Đã phủ đủ`: mọi ý đã có spec phủ.
-  - `Hoàn thành`: mọi spec của REQ đã `Hiện hành` và các phase làm chúng đã `Hoàn thành`.
+  - `Hoàn thành`: mọi spec của REQ đã `Hiện hành` và các phase làm chúng đã `Hoàn thành`; chuyển lúc tổng kết phase [RS-5f].
 - **[RS-3b]** Bảng *Đối chiếu* ghi từng ý trong yêu cầu → spec / mục → trạng thái; sửa tại chỗ.
 - **[RS-3c]** Yêu cầu nhỏ chỉ ra một spec: REQ chỉ gồm bảng đầu + *Nguyên văn*, bỏ *Đối chiếu*.
 - **[RS-3d]** REQ không ghi tay danh sách phase; `charter index` suy ra REQ → SPEC → phase.
@@ -46,10 +46,11 @@ Cấu trúc bảng đầu, các mục thân của từng loại: theo mẫu tron
 ## RS-5. Spec
 
 - **[RS-5a]** Một REQ tách thành một hay nhiều SPEC. **Tạo** SPEC luôn xuất phát từ REQ hoặc Backlog, trước phase. **Cập nhật** SPEC trong phase chỉ qua định tuyến của `orchestrator` [WF-6].
-- **[RS-5b]** Trạng thái: `Nháp` → `Chờ duyệt` → `Đã duyệt` → `Hiện hành` (đã lên dev) → `Ngừng dùng` (kèm spec thay thế). `spec-writer` không tự chuyển sang `Đã duyệt`.
+- **[RS-5b]** Trạng thái: `Nháp` → `Chờ duyệt` → `Đã duyệt` → `Hiện hành` (đã lên dev; đặt lúc tổng kết phase [RS-5f]) → `Ngừng dùng` (kèm spec thay thế). `spec-writer` không tự chuyển sang `Đã duyệt`.
 - **[RS-5c]** Mục *Luồng* chỉ ghi **tên** endpoint / event kèm link tới contract; chi tiết ở `doc:contracts`.
 - **[RS-5d]** Spec có giao diện được kèm prototype (tùy chọn) trong `doc:prototypes`, thư mục `SPEC-<NNNN>-<slug>/`; duyệt cùng spec.
 - **[RS-5e]** Thuật ngữ mới xuất hiện trong spec được thêm vào `doc:glossary` (vi / en / mã) trong cùng thay đổi.
+- **[RS-5f]** Lúc tổng kết phase, `planner` liệt kê trong `summary.md` các SPEC cần chuyển `Hiện hành` và REQ cần chuyển `Hoàn thành`; `orchestrator` định tuyến; `spec-writer` chuyển trạng thái. Không chuyển theo từng mốc.
 
 ## RS-6. Contract
 

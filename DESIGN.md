@@ -6,7 +6,7 @@
 | **Trạng thái** | Đã duyệt |
 | **Tạo** | 2026-12-25 · trao đổi thiết kế với chủ dự án |
 | **Duyệt** | 2026-12-25 · trao đổi thiết kế — duyệt thiết kế, chốt Q1–Q5 |
-| **Cập nhật** | 2026-12-26 · trao đổi thiết kế — Chốt mã luật và mã tài liệu (Q6–Q9): mã mục `[XX-nx]` + bảng tiền tố (mục 8); 17 mã `doc:` chuẩn (ví dụ `charter.toml` mục 12); cách hiểu "chạm prod" (mục 6.7); luật viết tiếng Việt, `language` chỉ áp cho tài liệu dự án và commit; branch protection theo chế độ tài khoản (mục 10) |
+| **Cập nhật** | 2026-12-27 · trao đổi thiết kế — Chốt nhánh repo tài liệu bản gộp (Q11): chỉ tách nhánh khi cần duyệt hoặc phải merge cùng code; ghi chép sau merge gộp vào `phase-<NN>/dev` (một PR mở sẵn, cộng dồn); đóng phase trên `phase-<NN>/close` (thay `phase-<NN>/summary`); commit ISS dạng `ISS-<NN>-<k> [<vai-trò>]: …`; `orchestrator` xét điều kiện sang bước 7 trên nhánh `dev`; SPEC `Hiện hành` ghi rõ "đã lên dev"; làm rõ theo nguyên tắc trên: trạng thái phase đổi trên nhánh của bước gây ra nó (mục 6.1, 7.3, 11) |
 
 > Tài liệu này dùng luôn khuôn *tài liệu duyệt* mà kit định nghĩa (bảng đầu + Lịch sử ở cuối).
 
@@ -178,9 +178,9 @@ charter-kit/
 | 6 | PR | `orchestrator` | PR ở mỗi repo bị đổi (gồm repo tài liệu) | ⛔ approve + merge |
 | 6b | Kiểm trên dev | `tester` | Sau khi CD deploy: **kiểm mốc trên dev** (tầng 2) → mục *Kiểm trên dev* trong file mốc | — |
 | 7 | Kiểm thử phase | `tester` | `test.md`: hồi quy + mọi ca DoD + đối chiếu REQ (tầng 3) | — |
-| 8 | Tổng kết | `planner` | `summary.md`; cập nhật Backlog; phase → *Hoàn thành* | ⛔ duyệt tổng kết |
+| 8 | Tổng kết | `planner` | `summary.md` (kèm danh sách SPEC → `Hiện hành`, REQ → `Hoàn thành` để `spec-writer` chuyển); cập nhật Backlog; phase → *Hoàn thành* | ⛔ duyệt tổng kết |
 
-- Bước 4 → 6b lặp lại cho từng mốc; các mốc có thể làm song song khi PR trước chưa merge (mục 6.8). Phase chỉ sang bước 7 khi mọi mốc đã `Đã kiểm trên dev` (hoặc `Hoãn`).
+- Bước 4 → 6b lặp lại cho từng mốc; các mốc có thể làm song song khi PR trước chưa merge (mục 6.8). Phase chỉ sang bước 7 khi mọi mốc đã `Đã kiểm trên dev` (hoặc `Hoãn`); `orchestrator` xét điều kiện này trên nhánh `phase-<NN>/dev` (mục 11).
 - Mọi vấn đề phát sinh ở bất kỳ bước nào đều đi qua `orchestrator` để phân loại và định tuyến (mục 6.4 – 6.7). Không vai trò nào tự chuyển việc cho vai trò khác.
 - Trạng thái mốc: `Chưa làm` → `Đang làm` ⇄ `Chờ làm rõ` → `Chờ PR` → `Đã merge` → `Đã kiểm trên dev` | `Hoãn`. Mốc còn vấn đề chưa đóng (mục *Vấn đề* trong file mốc) thì không lên được `Đã kiểm trên dev`.
 
@@ -226,25 +226,26 @@ Agent chính (phiên làm việc với chủ dự án) **luôn** đóng vai đi�
 
 Với agent không có cơ chế sub-agent, các vai trò thành **chế độ làm việc** mà agent chính tự chuyển, vẫn theo đúng file vai trò và quyền sở hữu tài liệu.
 
-**Theo dõi vấn đề.** Mỗi vấn đề có mã `ISS-<NN>-<k>` và đi qua hai chỗ:
+**Theo dõi vấn đề.** Mỗi vấn đề có mã `ISS-<NN>-<k>`. Chỉ `orchestrator` cấp mã, lúc thêm dòng vào mục **Vấn đề**. Vấn đề đi qua hai chỗ:
 
 | Ghi gì | Ai ghi | Ở đâu |
 |---|---|---|
-| **Bằng chứng**: lỗi gì, tái hiện thế nào, mong đợi / thực tế | Vai trò phát hiện | Mục của chính nó: *Vướng mắc* (`implementer`), *Kết quả review* (`reviewer`), *Kiểm trên dev* (`tester`), *Lỗi phát hiện* (`tester`, trong `test.md`) |
-| **Điều phối**: phân loại, chuỗi vai trò, trạng thái | `orchestrator` | Mục **Vấn đề** của file mốc; vấn đề không thuộc mốc nào (kiểm thử cuối phase) ở mục **Vấn đề** trong `test.md` |
+| **Bằng chứng**: lỗi gì, tái hiện thế nào, mong đợi / thực tế | Vai trò phát hiện | Mục của chính nó: *Vướng mắc* (`implementer`), *Kết quả review* (`reviewer`), *Kiểm trên dev* (`tester`), *Lỗi phát hiện* (`tester`, trong `test.md`); không ghi mã ISS |
+| **Điều phối**: mã ISS, phân loại, chuỗi vai trò, trạng thái | `orchestrator` | Mục **Vấn đề** của file mốc; vấn đề không thuộc mốc nào (kiểm thử cuối phase) ở mục **Vấn đề** trong `test.md` |
 
 ```markdown
 ## Kiểm trên dev                      ← tester
 | Ca | Kết quả | Ghi chú |
 |---|---|---|
-| Hết giờ lượt khi đối thủ offline | ❌ | Mong đợi: đối thủ thua. Thực tế: trận treo. Log: … (ISS-04-3) |
+| Hết giờ lượt khi đối thủ offline | ❌ | Mong đợi: đối thủ thua. Thực tế: trận treo. Log: … |
 
 ## Vấn đề                            ← orchestrator
 | Mã | Nguồn | Mô tả | Mức | Phân loại | Chuỗi vai trò | Trạng thái |
 |---|---|---|---|---|---|---|
-| ISS-04-3 | Kiểm trên dev | Hết giờ lượt không xử thua khi đối thủ offline | Lớn | Spec thiếu (câu 4) | spec-writer → planner → implementer → reviewer → PR → tester | Đang ở spec-writer |
+| ISS-04-3 | Kiểm trên dev · Hết giờ lượt khi đối thủ offline | Hết giờ lượt không xử thua khi đối thủ offline | Lớn | Spec thiếu (câu 4) | spec-writer → planner → implementer → reviewer → PR → tester | Đang ở spec-writer |
 ```
 
+- Cột **Nguồn** trỏ về bằng chứng: tên mục + tên ca / dòng. `orchestrator` không sửa mục của vai trò khác.
 - Mỗi khi vấn đề sang bước kế tiếp, `orchestrator` chỉ sửa cột **Trạng thái**: `Mới` → `Đang ở <vai trò>` → `Chờ duyệt` → `Chờ PR` → `Đã sửa` → `Đã kiểm` | `Chuyển Backlog` | `Không phải lỗi`.
 - Không có file sổ điều phối riêng; `charter index` gom mọi ISS chưa đóng của phase vào `task-phases/README.md`.
 
@@ -396,7 +397,7 @@ Trạng thái:
                      └──────────────┴─────► Hủy | Trùng với REQ-x
 ```
 
-- `Đã phủ đủ`: mọi ý đã có spec phủ. `Hoàn thành`: mọi spec của REQ đã `Hiện hành` và các phase làm chúng đã `Hoàn thành`.
+- `Đã phủ đủ`: mọi ý đã có spec phủ. `Hoàn thành`: mọi spec của REQ đã `Hiện hành` và các phase làm chúng đã `Hoàn thành`. Lúc tổng kết phase, `planner` liệt kê SPEC / REQ cần chuyển trạng thái trong `summary.md`, `orchestrator` định tuyến, `spec-writer` chuyển; không chuyển theo từng mốc.
 - REQ không ghi tay danh sách phase (tránh trùng dòng *Triển khai ở* của SPEC). `charter index` suy ra REQ → SPEC → phase và hiện trong mục lục, ví dụ `REQ-0003 · PH-01, PH-02, PH-03 · Hoàn thành`. Một REQ có thể trải qua nhiều phase; một phase có thể phục vụ nhiều REQ.
 
 Yêu cầu nhỏ chỉ ra một spec thì REQ được viết ngắn: bảng đầu + *Nguyên văn*, bỏ bảng *Đối chiếu* (dòng **Spec** đã đủ).
@@ -438,7 +439,7 @@ Tiêu chí nhanh: bỏ REQ cũ đi mà yêu cầu vẫn hiểu được → REQ 
 ```
 
 Thân: Bối cảnh → Thuật ngữ → Quy tắc nghiệp vụ → Luồng (chỉ **tên** endpoint / event, link tới contract) → Contract đề xuất → Ngoài phạm vi → Lịch sử.
-Trạng thái: `Nháp` → `Chờ duyệt` → `Đã duyệt` → `Hiện hành` (đã lên dev) → `Ngừng dùng` (kèm spec thay thế).
+Trạng thái: `Nháp` → `Chờ duyệt` → `Đã duyệt` → `Hiện hành` (đã lên dev; đặt lúc tổng kết phase) → `Ngừng dùng` (kèm spec thay thế).
 
 **Phase**
 
@@ -491,7 +492,7 @@ Trạng thái phase: `Nháp` → `Chờ duyệt` → `Đang làm` → `Kiểm th
 | Mục | Chủ | Nội dung |
 |---|---|---|
 | Triển khai | `implementer` | Đối chiếu yêu cầu, quyết định nhỏ, tài liệu đã cập nhật |
-| Vướng mắc | `implementer` | Vấn đề, bằng chứng, hướng đề xuất (mỗi vướng mắc có mã ISS) |
+| Vướng mắc | `implementer` | Vấn đề, bằng chứng, hướng đề xuất (không ghi mã ISS; `orchestrator` cấp mã ở mục *Vấn đề*) |
 | Kiểm thử local | `implementer` | Ca đã chạy, kết quả (tầng 1) |
 | Kết quả review | `reviewer` | Nhận xét, lần review, kết luận |
 | Kiểm trên dev | `tester` | Ca đã chạy trên dev, kết quả (tầng 2) |
@@ -531,7 +532,7 @@ Checkpoint **chỉ dùng để chọn phương án kỹ thuật** cho một mố
 ```
 
 - `test.md`: Phạm vi và cách test → Tổng hợp → Ca kiểm thử → Lỗi phát hiện (`tester`) → Vấn đề (`orchestrator`) → Dữ liệu test → Đối chiếu DoD và REQ.
-- `summary.md`: DoD → Khác so với ban đầu → Lỗi phát hiện → Tồn đọng → **Góp ý cho quy trình** → Việc của chủ dự án. Có thêm dòng **Trạng thái** / **Duyệt** vì cần chủ dự án duyệt.
+- `summary.md`: DoD → Khác so với ban đầu → Lỗi phát hiện → Tồn đọng → **Góp ý cho quy trình** → SPEC / REQ cần chuyển trạng thái → Việc của chủ dự án. Có thêm dòng **Trạng thái** / **Duyệt** vì cần chủ dự án duyệt.
 
 ### 7.4. Dòng Cập nhật, Duyệt và mục Lịch sử
 
@@ -711,15 +712,15 @@ Ghi theo đúng ma trận chủ sở hữu (mục 7.10). Mọi vai trò khi gặ
 
 | Vai trò | Đọc | Ghi (làm chủ) | Không được |
 |---|---|---|---|
-| `orchestrator` | Mọi tài liệu, kết quả CI/CD | Mục *Vấn đề* (file mốc, `test.md`); mở PR, báo cáo | Sửa code hay tài liệu của vai trò khác; quyết thay vai trò; bỏ qua cổng duyệt |
-| `spec-writer` | REQ, specs, contracts, glossary, architecture | REQ, SPEC, prototype, glossary | Sửa code; tự chuyển spec sang `Đã duyệt` |
+| `orchestrator` | Mọi tài liệu, kết quả CI/CD | Mục *Vấn đề* (file mốc, `test.md`; cấp mã ISS); commit hộ `spec-writer` / `planner`; chạy `charter index` + `charter check`; mở PR ở mọi repo; báo cáo | Sửa code hay tài liệu của vai trò khác; quyết thay vai trò; bỏ qua cổng duyệt |
+| `spec-writer` | REQ, specs, contracts, glossary, architecture | REQ, SPEC, prototype, glossary; chuyển SPEC `Hiện hành` / REQ `Hoàn thành` lúc tổng kết phase | Sửa code; tự chuyển spec sang `Đã duyệt` |
 | `planner` | REQ, SPEC, backlog, decisions, file mốc, test.md, phase trước | phase.md, summary.md, backlog, release, ghi chú phát hành | Sửa code; đổi DoD đã duyệt khi chưa duyệt lại |
 | `implementer` | SPEC, phase, checkpoint, contracts, repositories, architecture | Code (nhánh của mốc), unit test, checkpoint, contracts, tài liệu sống kỹ thuật, file mốc (phần của mình) | Push lên nhánh nền; merge; làm ngoài phạm vi mốc; tự sửa SPEC / phase khi vướng (ghi *Vướng mắc*) |
 | `reviewer` | Diff, SPEC, mốc, checkpoint, rules, ma trận chủ sở hữu | *Kết quả review* trong file mốc; trả lại mọi diff chạm `.charter/` | Sửa code (trả `implementer` sửa) |
 | `tester` | phase (DoD), SPEC, REQ, contracts, access | `test.md`, `tests/`, *Kiểm trên dev* trong file mốc | Sửa code nghiệp vụ; sửa dữ liệu ngoài luồng app trên môi trường dùng chung; tự ghi Backlog |
 
 - File vai trò trong `agents/` gồm: mục tiêu, đầu vào, các bước, đầu ra, tiêu chí xong, giới hạn.
-- Đầu mỗi file vai trò có phần khai báo trung lập (mô tả, nhóm công cụ cần dùng). Adapter dịch phần này sang định dạng của từng agent, ví dụ `.claude/agents/<tên>.md` có frontmatter `name`, `description`, `tools`. Thân file mỏng chỉ trỏ về `.charter/agents/<tên>.md` (mục 14).
+- Đầu mỗi file vai trò có phần khai báo trung lập (mô tả, nhóm công cụ cần dùng), kể cả `orchestrator` để 6 file cùng khuôn. Nhóm công cụ: `read`, `search`, `edit`, `shell`; adapter Claude ánh xạ: Read; Grep / Glob; Edit / Write; Bash. Adapter của mọi agent bỏ qua `orchestrator` khi sinh sub-agent, vì đó là agent chính. Adapter dịch phần khai báo sang định dạng của từng agent, ví dụ `.claude/agents/<tên>.md` có frontmatter `name`, `description`, `tools`. Thân file mỏng chỉ trỏ về `.charter/agents/<tên>.md` (mục 14).
 
 ## 10. Quyền và an toàn
 
@@ -806,7 +807,7 @@ Chế độ personal chỉ cần bước 5 – 7 với thư mục `gh` cá nhân
 
 - Git qua SSH (clone / fetch / pull / push) và `gh` qua API (PR, Actions) là hai kênh xác thực riêng. Mỗi bên dùng đúng **một cặp** khóa SSH + token `gh` của cùng một tài khoản.
 - Phương án thay khóa SSH bằng token: `charter-origin` dùng HTTPS, git lấy mật khẩu từ token `gh` của charter (credential helper `gh auth git-credential`). Gọn hơn một bước nhưng một token vừa push vừa mở PR được; kit mặc định dùng khóa SSH.
-- Luật: agent chỉ push lên nhánh `phase-<NN>/…` qua `agent.remote`, không push nhánh nền, không merge. `reviewer` và `charter check` kiểm.
+- Luật: agent chỉ push lên nhánh làm việc (`phase-<NN>/…`, `req-<NNNN>-<slug>`; mục 11) qua `agent.remote`, không push nhánh nền, không merge. `reviewer` và `charter check` kiểm.
 - `access.md` (có commit) chỉ ghi chính sách: chế độ nào, quyền của tài khoản agent, không được merge. Đường dẫn và tên tài khoản phụ thuộc máy ở `access.local.md`; private key và token không nằm trong file nào của repo.
 
 **Kiểm tra định danh** (`orchestrator` chạy đầu mỗi phiên, so với tên tài khoản khai báo; sai thì dừng và báo chủ dự án):
@@ -823,9 +824,31 @@ git var GIT_AUTHOR_IDENT  # tên / email commit của agent
 - **Nhánh:** `phase-<NN>/m<k>-<slug>`, tạo từ nhánh nền của từng repo (khai báo trong `charter.toml`, ví dụ `develop` / `main`). Nhánh tự xóa sau khi merge (GitHub: *Automatically delete head branches*).
 - **Mốc đụng nhiều repo:** mỗi repo một PR, cùng tên nhánh; các PR link chéo nhau; mô tả ghi thứ tự merge nếu có phụ thuộc (ví dụ thư viện chung trước, service sau, tài liệu cuối).
 - **PR xếp chồng giữa các mốc** (khi chưa merge mốc trước mà mốc sau cần code của nó): nhánh mốc sau tạo từ nhánh mốc trước, mô tả PR ghi *"merge sau PR của M<k>"* (mục 6.8).
-- **Repo tài liệu** cũng đi theo nhánh + PR như repo code.
-- **Commit:** có mã mốc và vai trò (`PH-03/M2 [implementer]: …`); thông điệp theo ngôn ngữ dự án; trailer theo cấu hình agent. Vai trò trong commit giúp `charter check` đối chiếu file thay đổi với quyền của vai trò.
-- **PR:** mẫu gồm: Mốc · Làm gì · Đối chiếu DoD / SPEC · Kết quả review · Kiểm thử đã chạy (tầng 1) · Tài liệu đã cập nhật · Vấn đề ISS liên quan · **Ảnh hưởng server**. `orchestrator` mở PR, chủ dự án approve và merge.
+- **Repo tài liệu** cũng đi theo nhánh + PR như repo code:
+
+  | Việc | Nhánh | Commit |
+  |---|---|---|
+  | Yêu cầu mới (REQ, SPEC) | `req-<NNNN>-<slug>` | `REQ-<NNNN> [spec-writer]: …` |
+  | Kế hoạch phase | `phase-<NN>/plan` | `PH-<NN> [planner]: …` |
+  | Mốc (file mốc, checkpoint, tài liệu kỹ thuật) | `phase-<NN>/m<k>-<slug>` | `PH-<NN>/M<k> [<vai-trò>]: …` |
+  | ISS dẫn tới sửa REQ / SPEC / kế hoạch giữa phase | `phase-<NN>/iss-<k>` | `ISS-<NN>-<k> [<vai-trò>]: …` |
+  | Ghi chép sau merge của cả phase: `Đã merge` (`implementer`), *Kiểm trên dev* + `Đã kiểm trên dev` (`tester`), dòng / trạng thái *Vấn đề* (`orchestrator`) | `phase-<NN>/dev` | `PH-<NN>/M<k> [<vai-trò>]: …` |
+  | Đóng phase: `test.md` + `summary.md` + chuyển SPEC `Hiện hành` / REQ `Hoàn thành` | `phase-<NN>/close` | `PH-<NN> [<vai-trò>]: …` |
+
+  Nguyên tắc: chỉ tách nhánh riêng khi nội dung cần chủ dự án duyệt hoặc phải merge cùng code; phần ghi chép thì gộp.
+  - `phase-<NN>/dev`: các đợt kiểm cộng dồn vào một PR mở sẵn; chủ dự án merge lúc tiện. Merge rồi thì đợt sau tạo lại nhánh cùng tên.
+  - `orchestrator` commit dòng *Vấn đề* trên cùng nhánh với bằng chứng (cùng file).
+  - Giữa hai lần merge PR `dev`, nhánh nền có thể chưa có `Đã kiểm trên dev`; khi xét điều kiện sang bước 7, `orchestrator` đọc nhánh `phase-<NN>/dev`.
+  - Bản sửa không nằm trên `dev`: sửa tài liệu cần duyệt đi `phase-<NN>/iss-<k>`, sửa code đi `phase-<NN>/m<k>-fix-<slug>`. Kết quả kiểm lại và trạng thái ISS ghi lại trên `dev`.
+  - Trạng thái phase trong `phase.md` đổi trên nhánh của bước gây ra nó: `Đang làm` (phase được duyệt) trên `phase-<NN>/plan`, cùng lúc điền ô *Duyệt*; `Kiểm thử` (bắt đầu bước 7) và `Hoàn thành` (tổng kết được duyệt) trên `phase-<NN>/close`; về `Đang làm` vì thêm mốc mới sau tầng 3 trên `phase-<NN>/iss-<k>` của ISS dẫn tới mốc đó.
+- **Commit:** có mã và vai trò (`PH-03/M2 [implementer]: …`, các dạng khác theo bảng trên); thông điệp theo ngôn ngữ dự án; trailer theo cấu hình agent. Vai trò trong commit giúp `charter check` đối chiếu file thay đổi với quyền của vai trò.
+- **Ai commit, push:**
+  - vai trò có `shell` tự commit phần của mình: `implementer` (repo code, và phần của mình trong repo tài liệu như file mốc, checkpoint, trên nhánh của mốc); `reviewer`, `tester` (phần của mình trong repo tài liệu);
+  - `orchestrator` commit hộ `spec-writer` và `planner` (không có `shell`) ở repo tài liệu, mỗi commit ghi đúng tag vai trò; cộng phần của chính nó;
+  - vai trò commit nhánh nào thì push nhánh đó.
+- **Trước commit / PR ở repo tài liệu:** có tài liệu mới hoặc đổi trạng thái thì `orchestrator` chạy `charter index` rồi `charter check`.
+- **PR:** mẫu gồm: Mốc · Làm gì · Đối chiếu DoD / SPEC · Kết quả review · Kiểm thử đã chạy (tầng 1) · Tài liệu đã cập nhật · Vấn đề ISS liên quan · **Ảnh hưởng server**. Chỉ `orchestrator` mở PR, ở mọi repo; chỉ chủ dự án approve và merge.
+- **Luồng duyệt tài liệu:** chủ dự án duyệt nội dung trong chat → vai trò chủ điền ô *Duyệt* → `orchestrator` mở PR repo tài liệu → chủ dự án merge (thủ tục).
 - **Sửa lỗi sau merge:** nhánh mới `phase-<NN>/m<k>-fix-<slug>` (hoặc mốc mới do `planner` thêm), ghi mã ISS trong PR.
 
 ## 12. CLI `charter`
@@ -1010,6 +1033,8 @@ tools: Read, Edit, Write, Bash, Grep, Glob
 | Q7 | Danh sách mã `doc:` | (2026-12-26) 17 mã ở `00-index` là danh sách chuẩn; ví dụ `charter.toml` mục 12 ghi đủ |
 | Q8 | "Chạm prod" phải dừng khi nào? | (2026-12-26) Khi thao tác trên prod ở ô *Cấm*, ở ô *Phải hỏi* mà chủ dự án chưa đồng ý, hoặc phát hiện đang chạm nhầm prod (mục 6.7) |
 | Q9 | Ngôn ngữ của luật | (2026-12-26) Luật viết tiếng Việt; `language` chỉ áp cho tài liệu dự án và commit |
+| Q10 | Chi tiết vai trò agents | (2026-12-27) Công cụ 4 nhóm `read` / `search` / `edit` / `shell`; giữ khai báo ở `orchestrator`, adapter bỏ qua khi sinh sub-agent; chỉ `orchestrator` cấp mã ISS, bằng chứng không ghi mã, cột Nguồn trỏ về bằng chứng; SPEC `Hiện hành` / REQ `Hoàn thành` chuyển lúc tổng kết phase; `implementer` đặt `Chờ PR` / `Đã merge`; `orchestrator` chạy `charter index` + `charter check` trước commit / PR repo tài liệu; vai trò có `shell` tự commit, `orchestrator` commit hộ `spec-writer` / `planner` và mở PR; nhánh repo tài liệu; luồng duyệt (mục 6.4, 7.3, 9, 11) |
+| Q11 | Nhánh repo tài liệu cho ghi chép sau merge | (2026-12-27) Bản gộp: chỉ tách nhánh khi nội dung cần duyệt hoặc phải merge cùng code. `Đã merge`, *Kiểm trên dev* / `Đã kiểm trên dev`, dòng *Vấn đề* sau merge đi `phase-<NN>/dev` (một PR mở sẵn, cộng dồn); `test.md` + `summary.md` + chuyển trạng thái SPEC / REQ đi `phase-<NN>/close`; ISS sửa tài liệu đi `phase-<NN>/iss-<k>`, commit `ISS-<NN>-<k> [<vai-trò>]: …` (mục 11) |
 
 ## Lịch sử
 
@@ -1029,3 +1054,5 @@ tools: Read, Edit, Write, Bash, Grep, Glob
 | 2026-12-25 | trao đổi thiết kế | Chốt Q1–Q5 (kit public; ma trận quyền mặc định; TOML, đổi tên `charter.config` → `charter.toml`; bộ hồi quy ở `tests/`; rules / agents viết và duyệt theo nhóm ở MVP); thêm `README.md` | 2026-12-25 |
 | 2026-12-25 | trao đổi thiết kế | Sửa câu chữ: mục 17 Q3 ghi đúng tên cũ `charter.config`; ví dụ `charter.toml` ở mục 12 dùng placeholder trung lập cho `central_script` | 2026-12-25 |
 | 2026-12-26 | trao đổi thiết kế | Chốt mã luật và mã tài liệu (Q6–Q9): mã mục `[XX-nx]` + bảng tiền tố (mục 8); 17 mã `doc:` chuẩn (ví dụ `charter.toml` mục 12); cách hiểu "chạm prod" (mục 6.7); luật viết tiếng Việt, `language` chỉ áp cho tài liệu dự án và commit; branch protection theo chế độ tài khoản (mục 10) | 2026-12-26 |
+| 2026-12-27 | trao đổi thiết kế | Chốt vai trò agents (Q10): 4 nhóm công cụ trung lập, adapter bỏ qua `orchestrator`; chỉ `orchestrator` cấp mã ISS, cột Nguồn trỏ về bằng chứng; SPEC `Hiện hành` / REQ `Hoàn thành` chuyển lúc tổng kết phase; `orchestrator` chạy `charter index` + `charter check` trước commit / PR repo tài liệu; ai commit, push, mở PR; nhánh repo tài liệu; luồng duyệt (mục 6.1, 6.4, 7.3, 9, 10.1, 11) | 2026-12-27 |
+| 2026-12-27 | trao đổi thiết kế | Chốt nhánh repo tài liệu bản gộp (Q11): chỉ tách nhánh khi cần duyệt hoặc phải merge cùng code; ghi chép sau merge gộp vào `phase-<NN>/dev` (một PR mở sẵn, cộng dồn); đóng phase trên `phase-<NN>/close` (thay `phase-<NN>/summary`); commit ISS dạng `ISS-<NN>-<k> [<vai-trò>]: …`; `orchestrator` xét điều kiện sang bước 7 trên nhánh `dev`; SPEC `Hiện hành` ghi rõ "đã lên dev"; làm rõ theo nguyên tắc trên: trạng thái phase đổi trên nhánh của bước gây ra nó (mục 6.1, 7.3, 11) | 2026-12-27 |

@@ -121,3 +121,4 @@
 ## DC-11. File sinh
 
 - **[DC-11a]** `AGENTS.md`, file mỏng của agent, mục lục `README.md`, `charter.lock` không sửa tay. Mục lục sinh bằng `charter index`; điểm vào agent sinh bằng `charter agent` / `charter sync`.
+- **[DC-11b]** Có tài liệu mới hoặc tài liệu đổi trạng thái thì `orchestrator` chạy `charter index` rồi `charter check` trước mỗi commit / PR ở repo tài liệu.

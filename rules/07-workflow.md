@@ -18,9 +18,9 @@ Việc của từng vai trò: `.charter/agents/<vai-trò>.md`. Cấu trúc từn
   | 6 | PR | `orchestrator` | PR ở mỗi repo bị đổi, gồm repo tài liệu | ⛔ approve + merge |
   | 6b | Kiểm trên dev | `tester` | Sau khi CD deploy: kiểm mốc trên dev (tầng 2) → *Kiểm trên dev* trong file mốc | — |
   | 7 | Kiểm thử phase | `tester` | `test.md`: hồi quy + mọi ca DoD + đối chiếu REQ (tầng 3) | — |
-  | 8 | Tổng kết | `planner` | `summary.md`; cập nhật Backlog; phase → `Hoàn thành` | ⛔ duyệt tổng kết |
+  | 8 | Tổng kết | `planner` | `summary.md` (kèm danh sách SPEC / REQ cần chuyển trạng thái [RS-5f]); cập nhật Backlog; phase → `Hoàn thành` | ⛔ duyệt tổng kết |
 
-- **[WF-1b]** Bước 4 → 6b lặp lại cho từng mốc. Phase chỉ sang bước 7 khi mọi mốc đã `Đã kiểm trên dev` hoặc `Hoãn`.
+- **[WF-1b]** Bước 4 → 6b lặp lại cho từng mốc. Phase chỉ sang bước 7 khi mọi mốc đã `Đã kiểm trên dev` hoặc `Hoãn`; `orchestrator` xét điều kiện này trên nhánh `phase-<NN>/dev` [GP-1c].
 - **[WF-1c]** Không chuyển bước khi cổng ⛔ chưa duyệt, kể cả với lỗi nhỏ. Agent không bao giờ tự merge.
 - **[WF-1d]** Mọi vấn đề phát sinh ở bất kỳ bước nào đều đi qua `orchestrator` để phân loại và định tuyến. Không vai trò nào tự chuyển việc cho vai trò khác.
 - **[WF-1e]** Thứ tự tài liệu: REQ → SPEC → phase → mốc (+ checkpoint khi cần) → code + PR → kiểm trên dev → `test.md` → `summary.md`.
@@ -64,15 +64,16 @@ Việc của từng vai trò: `.charter/agents/<vai-trò>.md`. Cấu trúc từn
 
 ## WF-5. Theo dõi vấn đề
 
-- **[WF-5a]** Mỗi vấn đề có mã `ISS-<NN>-<k>` (`NN` là số phase) và được ghi ở hai chỗ:
+- **[WF-5a]** Mỗi vấn đề có mã `ISS-<NN>-<k>` (`NN` là số phase). Chỉ `orchestrator` cấp mã, lúc thêm dòng vào mục *Vấn đề*. Vấn đề được ghi ở hai chỗ:
 
   | Ghi gì | Ai ghi | Ở đâu |
   |---|---|---|
-  | **Bằng chứng**: lỗi gì, tái hiện thế nào, mong đợi / thực tế | Vai trò phát hiện | Mục của chính nó: *Vướng mắc* (`implementer`), *Kết quả review* (`reviewer`), *Kiểm trên dev* (`tester`), *Lỗi phát hiện* (`tester`, trong `test.md`) |
-  | **Điều phối**: phân loại, chuỗi vai trò, trạng thái | `orchestrator` | Mục *Vấn đề* của file mốc; vấn đề không thuộc mốc nào (kiểm thử cuối phase) ở mục *Vấn đề* trong `test.md` |
+  | **Bằng chứng**: lỗi gì, tái hiện thế nào, mong đợi / thực tế | Vai trò phát hiện | Mục của chính nó: *Vướng mắc* (`implementer`), *Kết quả review* (`reviewer`), *Kiểm trên dev* (`tester`), *Lỗi phát hiện* (`tester`, trong `test.md`); không ghi mã ISS |
+  | **Điều phối**: mã ISS, phân loại, chuỗi vai trò, trạng thái | `orchestrator` | Mục *Vấn đề* của file mốc; vấn đề không thuộc mốc nào (kiểm thử cuối phase) ở mục *Vấn đề* trong `test.md` |
 
 - **[WF-5b]** Mỗi khi vấn đề sang bước kế tiếp, `orchestrator` chỉ sửa cột **Trạng thái**: `Mới` → `Đang ở <vai trò>` → `Chờ duyệt` → `Chờ PR` → `Đã sửa` → `Đã kiểm` | `Chuyển Backlog` | `Không phải lỗi`.
 - **[WF-5c]** Không có sổ điều phối riêng; `charter index` gom mọi ISS chưa đóng của phase vào mục lục `doc:phases`.
+- **[WF-5d]** Cột **Nguồn** của dòng *Vấn đề* trỏ về bằng chứng: tên mục + tên ca / dòng, ví dụ `Kiểm trên dev · <tên ca>`. `orchestrator` không sửa mục của vai trò khác.
 
 ## WF-6. Nguyên tắc định tuyến
 

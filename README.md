@@ -278,6 +278,11 @@ Chạy từ gốc repo tài liệu: `.charter/bin/charter <lệnh>`.
 
 Bước 4 → 6b lặp lại cho từng mốc. Mốc sau bắt đầu được khi PR mốc trước chưa merge. Agent **không bao giờ tự merge**.
 
+- Vai trò có công cụ chạy lệnh (`implementer`, `reviewer`, `tester`) tự commit phần của mình; `orchestrator` commit hộ `spec-writer` và `planner`.
+- Ghi chép sau merge (trạng thái mốc, kết quả kiểm trên dev, dòng *Vấn đề*) gộp vào nhánh `phase-<NN>/dev` với một PR mở sẵn, bạn merge lúc tiện; đóng phase (`test.md`, `summary.md`) trên `phase-<NN>/close`.
+- Chỉ `orchestrator` mở PR, ở mọi repo, kể cả repo tài liệu.
+- Tài liệu cần duyệt: bạn duyệt nội dung trong chat → vai trò chủ điền ô *Duyệt* → `orchestrator` mở PR → bạn merge.
+
 ### 5.2. Ba tầng kiểm thử
 
 | Tầng | Khi nào | Ai |
@@ -301,7 +306,7 @@ Mỗi tài liệu (hoặc mục) có **đúng một vai trò làm chủ**. Vai t
 
 ### 5.4. Khi có vấn đề
 
-Vấn đề sau khi tài liệu đã chốt (khi triển khai, review, CI/CD, kiểm thử) được ghi mã `ISS-<NN>-<k>`. `orchestrator` **đối chiếu trước, sửa sau**: xác định thực tế lệch với tài liệu nào (môi trường, ca kiểm thử, code, spec, kế hoạch, thiết kế, phạm vi), rồi định tuyến theo thứ tự cố định:
+Vấn đề sau khi tài liệu đã chốt (khi triển khai, review, CI/CD, kiểm thử) được `orchestrator` cấp mã `ISS-<NN>-<k>`. `orchestrator` **đối chiếu trước, sửa sau**: xác định thực tế lệch với tài liệu nào (môi trường, ca kiểm thử, code, spec, kế hoạch, thiết kế, phạm vi), rồi định tuyến theo thứ tự cố định:
 
 ```
 spec-writer → planner → implementer (checkpoint nếu cần) → implementer (code) → reviewer → PR → tester
@@ -368,7 +373,7 @@ Bỏ qua bước không bị ảnh hưởng, nhưng không đi ngược. Mỗi b
 
 - `access.md` là ma trận **môi trường × hành động** (*được làm* / *phải hỏi* / *cấm*). Hành động không có trong ma trận thì mặc định *phải hỏi*.
 - Không có secret trong file có commit. Giá trị bí mật chỉ ở `*.local.md` (gitignore); `charter check` quét secret.
-- Agent chỉ push lên nhánh `phase-<NN>/…` qua remote khai báo trong `charter.toml`; không push nhánh nền, không merge.
+- Agent chỉ push lên nhánh làm việc (`phase-<NN>/…`, `req-<NNNN>-<slug>`) qua remote khai báo trong `charter.toml`; không push nhánh nền, không merge.
 - `.charter/` **cấm ghi** với mọi vai trò trong dự án.
 - `orchestrator` kiểm định danh (tài khoản `gh`, khóa SSH, tên commit) ở đầu mỗi phiên; sai thì dừng và báo chủ dự án.
 

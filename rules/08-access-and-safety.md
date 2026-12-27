@@ -33,7 +33,7 @@ Tài liệu: `doc:access` (`access.md`, có commit) và `access.local.md` (gitig
 
 - **[AS-6a]** Chế độ tài khoản khai báo trong khối `[agent]` của `charter.toml`: `mode` (`personal` | `charter`) và `remote` (remote agent dùng để push). `doc:access` ghi chế độ đang dùng và quyền của tài khoản agent; đường dẫn, tên tài khoản phụ thuộc máy ở `access.local.md`.
 - **[AS-6b]** Biến môi trường của agent (`GH_CONFIG_DIR`, `GIT_AUTHOR_*`, `GIT_COMMITTER_*`) lấy từ khối `env` trong `access.local.md`, do `charter agent` ghi vào cấu hình local của agent. Không đặt `GH_TOKEN` / `GITHUB_TOKEN` chung trong shell.
-- **[AS-6c]** Agent chỉ push lên nhánh `phase-<NN>/…` qua `agent.remote`; không push nhánh nền, không merge. Lệnh `gh` cho repo code luôn ghi `-R <org>/<repo>`.
+- **[AS-6c]** Agent chỉ push lên nhánh làm việc theo [GP-1] (`phase-<NN>/…`, `req-<NNNN>-<slug>`) qua `agent.remote`; không push nhánh nền, không merge. Lệnh `gh` cho repo code luôn ghi `-R <org>/<repo>`.
 
 ## AS-7. Kiểm định danh
 
