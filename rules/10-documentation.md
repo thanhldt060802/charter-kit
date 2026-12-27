@@ -30,7 +30,7 @@
   | Quyết định | `D-001` | Một dòng trong `doc:decisions` |
   | Mục luật | `[WF-3c]` | Trong file rule của kit |
 
-- **[DC-2b]** Tên file **ASCII kebab-case**, có mã ở đầu; không dấu, không khoảng trắng. Nội dung viết theo `language` trong `charter.toml`.
+- **[DC-2b]** Tên file **ASCII kebab-case**, có mã ở đầu; không dấu, không khoảng trắng. Nội dung viết theo `language` trong `charter.toml`; tên mục và bảng đầu của mẫu cố định tiếng Việt ở mọi dự án.
 - **[DC-2c]** Dùng mã để link chéo và nhắc tới trong chat, commit, PR. **Mã không bao giờ dùng lại**: mã đã cấp rồi hủy thì mã kế tiếp vẫn tăng tiếp.
 
 ## DC-3. Bảng đầu tài liệu duyệt

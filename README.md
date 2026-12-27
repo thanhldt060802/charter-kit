@@ -362,7 +362,7 @@ Bỏ qua bước không bị ảnh hưởng, nhưng không đi ngược. Mỗi b
 ## 7. Quy ước tài liệu
 
 - **Mã định danh** dùng để link chéo: `REQ-0001` · `SPEC-0001` · `PH-01` · `PH-01/M2` · `CP-01-1` · `ISS-01-3` · `D-001`. Mã không bao giờ dùng lại.
-- **Tên file** ASCII kebab-case có mã ở đầu, ví dụ `SPEC-0005-caro-gameplay.md`; nội dung theo ngôn ngữ dự án.
+- **Tên file** ASCII kebab-case có mã ở đầu, ví dụ `SPEC-0005-caro-gameplay.md`; nội dung theo ngôn ngữ dự án, còn tên mục và bảng đầu của mẫu cố định tiếng Việt.
 - **Bảng đầu** của tài liệu duyệt luôn có **Trạng thái**, **Tạo**, **Duyệt**, **Cập nhật**. Dòng Cập nhật / Duyệt có dạng `<ngày> · <nguồn> — <đổi gì>`.
 - **Lịch sử** ở cuối tài liệu chỉ ghi thêm. Dòng Cập nhật ở đầu luôn trùng dòng cuối của Lịch sử. **Ngày Cập nhật mới hơn ngày Duyệt nghĩa là có phần đang chờ duyệt.**
 - **Không xóa** tài liệu duyệt và nhật ký; chỉ đổi trạng thái (`Hủy`, `Ngừng dùng`, `Thay bởi …`) kèm lý do.

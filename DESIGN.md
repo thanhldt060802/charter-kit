@@ -6,7 +6,7 @@
 | **Trạng thái** | Đã duyệt |
 | **Tạo** | 2026-12-25 · trao đổi thiết kế với chủ dự án |
 | **Duyệt** | 2026-12-25 · trao đổi thiết kế — duyệt thiết kế, chốt Q1–Q5 |
-| **Cập nhật** | 2026-12-27 · trao đổi thiết kế — Chốt nhánh repo tài liệu bản gộp (Q11): chỉ tách nhánh khi cần duyệt hoặc phải merge cùng code; ghi chép sau merge gộp vào `phase-<NN>/dev` (một PR mở sẵn, cộng dồn); đóng phase trên `phase-<NN>/close` (thay `phase-<NN>/summary`); commit ISS dạng `ISS-<NN>-<k> [<vai-trò>]: …`; `orchestrator` xét điều kiện sang bước 7 trên nhánh `dev`; SPEC `Hiện hành` ghi rõ "đã lên dev"; làm rõ theo nguyên tắc trên: trạng thái phase đổi trên nhánh của bước gây ra nó (mục 6.1, 7.3, 11) |
+| **Cập nhật** | 2026-12-27 · trao đổi thiết kế — Chốt mẫu tài liệu (Q12): tên mục mẫu cố định tiếng Việt, nội dung theo `language`, bộ mẫu `en` để backlog kit; thân ghi chú phát hành 4 mục; REQ có dòng Liên quan, mục Bổ sung sau Nguyên văn; bảng đầu và trạng thái `summary.md`; event cùng dạng bảng với endpoint (mục 7.3, 7.7, 7.11) |
 
 > Tài liệu này dùng luôn khuôn *tài liệu duyệt* mà kit định nghĩa (bảng đầu + Lịch sử ở cuối).
 
@@ -387,9 +387,10 @@ Ngoài ra có **nhật ký** (file mốc: ghi thêm, chia mục theo vai trò ch
 | **Duyệt** | 2026-12-09 · REQ-0003 — duyệt bảng đối chiếu |
 | **Cập nhật** | 2026-12-09 · REQ-0003 — tách 4 spec |
 | **Spec** | SPEC-0004, SPEC-0005, SPEC-0006, SPEC-0008 |
+| **Liên quan** | — |
 ```
 
-Thân: *Nguyên văn yêu cầu* (giữ nguyên lời chủ dự án) → *Đối chiếu* (ý trong yêu cầu | spec / mục | trạng thái) → *Lịch sử*.
+Thân: *Nguyên văn yêu cầu* (giữ nguyên lời chủ dự án) → *Bổ sung `<ngày>`* (nếu có, cũng là nguyên văn) → *Đối chiếu* (ý trong yêu cầu | spec / mục | trạng thái) → *Lịch sử*. Dòng **Liên quan** ở bảng đầu ghi `REQ-x` khi là mở rộng lớn từ REQ cũ.
 Trạng thái:
 
 ```
@@ -532,7 +533,11 @@ Checkpoint **chỉ dùng để chọn phương án kỹ thuật** cho một mố
 ```
 
 - `test.md`: Phạm vi và cách test → Tổng hợp → Ca kiểm thử → Lỗi phát hiện (`tester`) → Vấn đề (`orchestrator`) → Dữ liệu test → Đối chiếu DoD và REQ.
-- `summary.md`: DoD → Khác so với ban đầu → Lỗi phát hiện → Tồn đọng → **Góp ý cho quy trình** → SPEC / REQ cần chuyển trạng thái → Việc của chủ dự án. Có thêm dòng **Trạng thái** / **Duyệt** vì cần chủ dự án duyệt.
+- `summary.md`: DoD → Khác so với ban đầu → Lỗi phát hiện → Tồn đọng → **Góp ý cho quy trình** → SPEC / REQ cần chuyển trạng thái → Việc của chủ dự án. Bảng đầu như `test.md` nhưng bỏ dòng **Ngày** (trùng **Tạo**), thêm **Trạng thái**, **Tạo**, **Duyệt**, **Cập nhật** và mục *Lịch sử* như mọi tài liệu duyệt. Trạng thái: `Nháp` → `Chờ duyệt` → `Đã duyệt`.
+
+**Ghi chú phát hành** (`releases/<version>.md`, tùy chọn; mục 05-release)
+
+Bảng đầu chung (Trạng thái, Tạo, Duyệt, Cập nhật). Thân: *Bộ phiên bản* (bảng Repo | Phiên bản / sha) → *Nội dung* (REQ / SPEC / phase có trong lần phát hành) → *Thứ tự deploy và migration* → *Rollback* → *Lịch sử*. Mục không phát sinh thì không ghi.
 
 ### 7.4. Dòng Cập nhật, Duyệt và mục Lịch sử
 
@@ -595,6 +600,7 @@ Checkpoint **chỉ dùng để chọn phương án kỹ thuật** cho một mố
   1. SPEC có *Contract đề xuất*, chỉ ghi phần thêm / đổi; duyệt cùng spec.
   2. Mốc triển khai xong → `implementer` chuyển phần đó vào `contracts/<service>.md`, mục trong SPEC rút lại thành danh sách tên kèm link.
   3. SPEC sau sửa API cũ → ghi phần đổi trong *Contract đề xuất*; triển khai xong thì cập nhật contract của service.
+- Event dùng cùng dạng bảng với endpoint, cột đầu là **Event**.
 - `repositories/<repo>.md` không ghi API.
 
 ```markdown
@@ -681,6 +687,7 @@ Tài liệu nào cũng sinh từ mẫu trong `templates/`, nhưng mức ràng bu
 
 - Mẫu khuôn mở trong kit chỉ gồm danh sách nội dung tối thiểu (dạng ghi chú gợi ý) và một ví dụ ngắn; người viết sắp xếp lại theo dự án.
 - **Rules chỉ trỏ tới tài liệu khuôn mở ở cấp tài liệu** (`doc:deployment`), không trỏ tới tên mục cụ thể, vì tên mục mỗi dự án một khác. Agent tìm theo nội dung.
+- **Ngôn ngữ mẫu:** tên mục và bảng đầu của mẫu cố định tiếng Việt ở mọi dự án; nội dung viết theo `language` trong `charter.toml`. `charter check` kiểm theo tên mục tiếng Việt. Khi có dự án dùng `en` thật thì thêm bộ mẫu `en` (ghi ở `backlog.md` của kit).
 - `charter check` chỉ kiểm tài liệu khuôn mở có mặt, link không hỏng, không có secret. `reviewer` kiểm nội dung tối thiểu khi tài liệu đó thay đổi.
 
 ## 8. Rules
@@ -1035,6 +1042,7 @@ tools: Read, Edit, Write, Bash, Grep, Glob
 | Q9 | Ngôn ngữ của luật | (2026-12-26) Luật viết tiếng Việt; `language` chỉ áp cho tài liệu dự án và commit |
 | Q10 | Chi tiết vai trò agents | (2026-12-27) Công cụ 4 nhóm `read` / `search` / `edit` / `shell`; giữ khai báo ở `orchestrator`, adapter bỏ qua khi sinh sub-agent; chỉ `orchestrator` cấp mã ISS, bằng chứng không ghi mã, cột Nguồn trỏ về bằng chứng; SPEC `Hiện hành` / REQ `Hoàn thành` chuyển lúc tổng kết phase; `implementer` đặt `Chờ PR` / `Đã merge`; `orchestrator` chạy `charter index` + `charter check` trước commit / PR repo tài liệu; vai trò có `shell` tự commit, `orchestrator` commit hộ `spec-writer` / `planner` và mở PR; nhánh repo tài liệu; luồng duyệt (mục 6.4, 7.3, 9, 11) |
 | Q11 | Nhánh repo tài liệu cho ghi chép sau merge | (2026-12-27) Bản gộp: chỉ tách nhánh khi nội dung cần duyệt hoặc phải merge cùng code. `Đã merge`, *Kiểm trên dev* / `Đã kiểm trên dev`, dòng *Vấn đề* sau merge đi `phase-<NN>/dev` (một PR mở sẵn, cộng dồn); `test.md` + `summary.md` + chuyển trạng thái SPEC / REQ đi `phase-<NN>/close`; ISS sửa tài liệu đi `phase-<NN>/iss-<k>`, commit `ISS-<NN>-<k> [<vai-trò>]: …` (mục 11) |
+| Q12 | Chi tiết mẫu tài liệu | (2026-12-27) Chủ dự án duyệt: tên mục và bảng đầu của mẫu cố định tiếng Việt, nội dung theo `language`, `charter check` kiểm theo tên tiếng Việt, bộ mẫu `en` ghi vào backlog kit (mục 7.11); ghi chú phát hành gồm Bộ phiên bản → Nội dung → Thứ tự deploy và migration → Rollback (mục 7.3). Phiên thiết kế trả lời, chủ dự án duyệt lúc commit: giữ tên file mẫu và tiêu đề `test.md` / `summary.md`; `summary.md` bỏ dòng Ngày, có Tạo / Cập nhật / Lịch sử, trạng thái `Nháp` → `Chờ duyệt` → `Đã duyệt`; bảng "Tài liệu \| Chuyển sang"; Lịch sử file mốc không có cột Duyệt; REQ có dòng Liên quan, mục Bổ sung ngay sau Nguyên văn; cột `errors.md` Mã \| HTTP \| Mô tả, glossary Tiếng Việt \| English \| Mã, backlog xóa dòng khi phase nhận việc, tên mục `access.md`; event cùng dạng bảng endpoint (mục 7.7); không thêm mẫu PR |
 
 ## Lịch sử
 
@@ -1056,3 +1064,4 @@ tools: Read, Edit, Write, Bash, Grep, Glob
 | 2026-12-26 | trao đổi thiết kế | Chốt mã luật và mã tài liệu (Q6–Q9): mã mục `[XX-nx]` + bảng tiền tố (mục 8); 17 mã `doc:` chuẩn (ví dụ `charter.toml` mục 12); cách hiểu "chạm prod" (mục 6.7); luật viết tiếng Việt, `language` chỉ áp cho tài liệu dự án và commit; branch protection theo chế độ tài khoản (mục 10) | 2026-12-26 |
 | 2026-12-27 | trao đổi thiết kế | Chốt vai trò agents (Q10): 4 nhóm công cụ trung lập, adapter bỏ qua `orchestrator`; chỉ `orchestrator` cấp mã ISS, cột Nguồn trỏ về bằng chứng; SPEC `Hiện hành` / REQ `Hoàn thành` chuyển lúc tổng kết phase; `orchestrator` chạy `charter index` + `charter check` trước commit / PR repo tài liệu; ai commit, push, mở PR; nhánh repo tài liệu; luồng duyệt (mục 6.1, 6.4, 7.3, 9, 10.1, 11) | 2026-12-27 |
 | 2026-12-27 | trao đổi thiết kế | Chốt nhánh repo tài liệu bản gộp (Q11): chỉ tách nhánh khi cần duyệt hoặc phải merge cùng code; ghi chép sau merge gộp vào `phase-<NN>/dev` (một PR mở sẵn, cộng dồn); đóng phase trên `phase-<NN>/close` (thay `phase-<NN>/summary`); commit ISS dạng `ISS-<NN>-<k> [<vai-trò>]: …`; `orchestrator` xét điều kiện sang bước 7 trên nhánh `dev`; SPEC `Hiện hành` ghi rõ "đã lên dev"; làm rõ theo nguyên tắc trên: trạng thái phase đổi trên nhánh của bước gây ra nó (mục 6.1, 7.3, 11) | 2026-12-27 |
+| 2026-12-27 | trao đổi thiết kế | Chốt mẫu tài liệu (Q12): tên mục mẫu cố định tiếng Việt, nội dung theo `language`, bộ mẫu `en` để backlog kit; thân ghi chú phát hành 4 mục; REQ có dòng Liên quan, mục Bổ sung sau Nguyên văn; bảng đầu và trạng thái `summary.md`; event cùng dạng bảng với endpoint (mục 7.3, 7.7, 7.11) | 2026-12-27 |
