@@ -164,6 +164,18 @@ codes = ["DC-1a", "DC-2a", "DC-2b", "DC-2c", "DC-3a", "DC-4a", "DC-4b", "DC-4c",
 file  = "11-reporting.md"
 codes = ["RT-1a", "RT-1b", "RT-2a"]
 
+# Chủ sở hữu tài liệu theo vai trò [WF-10a], cho `charter check` đối chiếu commit [GP-4b].
+# Mỗi mục: mã tài liệu (cả thư mục) hoặc "<mã>:<mẫu tên file>" trong thư mục đó.
+# File mốc nhiều vai trò ghi (mỗi vai trò một mục). Mục lục README.md do `charter index` sinh: vai trò nào commit cũng được [DC-11b].
+# doc:decisions: mọi vai trò ghi thêm dòng của mình. doc:access, charter.toml: chủ dự án, không vai trò nào.
+[owners]
+spec-writer  = ["requirements", "specs", "prototypes", "glossary", "decisions"]
+planner      = ["phases:*/phase.md", "phases:*/summary.md", "backlog", "release", "releases", "decisions"]
+implementer  = ["contracts", "architecture", "repositories", "development", "deployment", "operations", "phases:*/m[0-9]*.md", "phases:*/cp-*.md", "decisions"]
+reviewer     = ["phases:*/m[0-9]*.md", "decisions"]
+tester       = ["phases:*/test.md", "phases:*/m[0-9]*.md", "tests", "decisions"]
+orchestrator = ["phases:*/m[0-9]*.md", "phases:*/test.md", "decisions"]
+
 # Bí danh mã cũ → mã mới (mã tài liệu hoặc mã mục rule). Chưa có ở version đầu.
 [aliases]
 
